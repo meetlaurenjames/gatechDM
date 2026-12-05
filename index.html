@@ -7,68 +7,680 @@
   <meta name="description" content="Selected software, computational media, video work, and creative research by Lauren James.">
   <title>Lauren James — Digital Media Portfolio</title>
   <style>
-    :root{--paper:#f8f7f3;--ink:#202124;--muted:#65676b;--line:#deddd7;--blue:#2457a7;--wash:#efeee9;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif;--mono:"Courier New",monospace}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-    a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#163c78}img{display:block;max-width:100%}
-    .wrap{width:min(1060px,calc(100% - 44px));margin:auto}.topbar{position:sticky;top:0;z-index:10;background:rgba(248,247,243,.96);border-bottom:1px solid var(--line)}
-    .nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:20px var(--serif)}
-    .monogram{width:30px;height:30px;border:1px solid var(--ink);display:grid;place-items:center;font:11px var(--mono)}
-    .links{display:flex;gap:24px;font-size:13px}.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--ink)}
-    .menu{display:none;background:none;border:1px solid var(--line);padding:8px 11px;color:var(--ink)}
-    .hero{padding:90px 0 76px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.7fr 1fr;gap:60px}
-    .eyebrow,.kicker,.meta{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
-    h1,h2,h3,h4,p{margin-top:0}h1{font:clamp(43px,6vw,70px)/1.04 var(--serif);letter-spacing:-.04em;margin:18px 0 24px;max-width:760px}
-    h2{font:clamp(31px,4vw,43px)/1.12 var(--serif);letter-spacing:-.025em;margin:8px 0 12px}h3{font:26px/1.2 var(--serif);margin-bottom:10px}h4{font:20px/1.3 var(--serif);margin-bottom:8px}
-    .intro{font:19px/1.65 var(--serif);color:#424449;max-width:690px}.side-note{border-left:1px solid var(--line);padding-left:25px;color:var(--muted);font-size:14px}
-    .side-note strong{display:block;color:var(--ink);font-weight:600;margin:3px 0 14px}.section{padding:76px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
-    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px}.section-head p{max-width:360px;color:var(--muted);font-size:13px;margin:0}
-    .project{display:grid;grid-template-columns: .95fr 1.05fr;gap:48px;align-items:start;padding:0 0 48px;margin-bottom:48px;border-bottom:1px solid var(--line)}
-    .project:last-child{padding:0;margin:0;border:0}.visual{background:var(--wash);border:1px solid var(--line);min-height:280px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .visual img{width:100%;height:100%;min-height:280px;object-fit:cover}.visual.tall{min-height:360px}.visual.tall img{min-height:360px}
-    .placeholder{padding:30px;text-align:center;color:var(--muted);font:12px/1.6 var(--mono)}.placeholder b{display:block;color:var(--ink);font:24px var(--serif);margin-bottom:8px}
-    .dark-panel{background:#202124;color:#f8f7f3;padding:28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
-    .dark-panel .mark{font:clamp(35px,5vw,58px) var(--serif);letter-spacing:-.05em}.dark-panel p{color:#d0d0cd;font-size:13px;max-width:300px}
-    .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.tag{border:1px solid var(--line);padding:4px 9px;font:10px var(--mono);color:var(--muted)}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.button{display:inline-block;padding:10px 14px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:13px}.button.primary{background:var(--ink);color:white}.button:hover{background:var(--blue);border-color:var(--blue);color:white}
-    .small{font-size:13px;color:var(--muted)}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.video-card{border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}.video{aspect-ratio:16/9;background:#202124;width:100%;border:0}.video-placeholder{aspect-ratio:16/9;background:#e9e8e2;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font:12px var(--mono)}
-    .featured-video{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid var(--line)}
-    .research{background:var(--wash);padding:28px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px}.research p{margin-bottom:10px}.research-points{display:grid;gap:16px}.research-points div{border-top:1px solid var(--line);padding-top:12px}.research-points strong{display:block;font:18px var(--serif)}
-    .characters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 54px}.character{border:1px solid var(--line);padding:14px;background:rgba(255,255,255,.28)}.character .portrait{aspect-ratio:4/5;background:var(--wash);display:grid;place-items:center;margin-bottom:14px;overflow:hidden}.character .portrait img{width:100%;height:100%;object-fit:cover}.character .portrait span{font:11px var(--mono);color:var(--muted);padding:12px;text-align:center}.character .role{font:10px var(--mono);text-transform:uppercase;color:var(--blue);letter-spacing:.04em}
-    details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:20px var(--mono);color:var(--blue)}details[open] summary:after{content:"−"}details p{max-width:800px;color:var(--muted);font-size:14px;margin:14px 0 0}
-    .future{padding:25px;border:1px solid var(--line);margin-top:30px}.footer{padding:30px 0;color:var(--muted);font:11px var(--mono);display:flex;justify-content:space-between;gap:20px}
-    @media(max-width:760px){.wrap{width:min(100% - 32px,600px)}.links{display:none}.menu{display:block}.links.open{display:flex;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.hero,.project,.featured-video,.research{grid-template-columns:1fr;gap:25px}.hero{padding:64px 0}.side-note{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:12px}.video-grid{grid-template-columns:1fr}.characters{grid-template-columns:repeat(2,1fr)}.footer{display:block}.footer span{display:block;margin-bottom:8px}}
-    @media(max-width:390px){.characters{grid-template-columns:1fr 1fr}.character{padding:10px}} .app-preview-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  padding: 12px 0;
-}
+    :root {
+      --paper: #f8f7f3;
+      --paper-card: #fdfcfa;
+      --ink: #1d1e20;
+      --muted: #55575c;
+      --line: #deddd7;
+      --blue: #2457a7;
+      --blue-soft: rgba(36, 87, 167, 0.08);
+      --wash: #efeee9;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, "Courier New", monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-.app-preview-video {
-  width: 240px;
-  max-width: 100%;
-  height: auto;
-  border-radius: 24px;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  display: block;
-}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      background-image: radial-gradient(rgba(32, 33, 36, 0.045) 1px, transparent 0);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font: 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    a:hover { color: #163c78; }
+    img { display: block; max-width: 100%; }
+
+    .wrap { width: min(1060px, calc(100% - 48px)); margin: auto; }
+
+    /* Top Reading Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), #4c82d6);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 247, 243, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.25s ease;
+    }
+    .topbar.scrolled {
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    }
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font: 20px var(--serif);
+    }
+    .monogram {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font: 11px var(--mono);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .brand:hover .monogram {
+      background: var(--ink);
+      color: var(--paper);
+      transform: rotate(-4deg);
+    }
+    .links { display: flex; gap: 28px; font-size: 13px; }
+    .links a {
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+    .links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.28s var(--ease);
+    }
+    .links a:hover, .links a.active { color: var(--ink); }
+    .links a.active { font-weight: 600; color: var(--blue); }
+    .links a:hover::after, .links a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .menu { display: none; background: none; border: 1px solid var(--line); padding: 8px 12px; color: var(--ink); cursor: pointer; }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 92px 0 80px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .eyebrow, .kicker, .meta {
+      font: 11px var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .eyebrow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      background: var(--paper-card);
+      border-radius: 999px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(36, 87, 167, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(36, 87, 167, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(36, 87, 167, 0); }
+    }
+
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1 {
+      font: clamp(42px, 5.8vw, 68px)/1.05 var(--serif);
+      letter-spacing: -0.035em;
+      margin: 18px 0 24px;
+      max-width: 740px;
+    }
+    h2 {
+      font: clamp(30px, 3.8vw, 42px)/1.12 var(--serif);
+      letter-spacing: -0.025em;
+      margin: 8px 0 14px;
+    }
+    h3 { font: 25px/1.25 var(--serif); margin-bottom: 12px; }
+    h4 { font: 20px/1.3 var(--serif); margin-bottom: 6px; }
+
+    .intro {
+      font: 19px/1.68 var(--serif);
+      color: #36383c;
+      max-width: 680px;
+      margin-bottom: 0;
+    }
+    .hero-jump {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .side-note {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--ink);
+      padding: 24px 26px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    }
+    .side-note strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin: 3px 0 16px;
+    }
+    .side-note p { margin-bottom: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+
+    /* Unified Editorial Section Headers */
+    .section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 76px;
+    }
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 44px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-lead {
+      font: 18px/1.6 var(--serif);
+      color: #424449;
+      margin: 0;
+      padding-left: 16px;
+      border-left: 2px solid var(--blue);
+    }
+    .section-lead .status-pill {
+      display: inline-block;
+      font: 11px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-right: 6px;
+    }
+
+    /* Interactive Filter Controls */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      padding: 7px 14px;
+      font: 12px var(--mono);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    /* Projects */
+    .project {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 48px;
+      align-items: start;
+      padding: 32px;
+      margin-bottom: 36px;
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s ease;
+    }
+    .project:hover {
+      transform: translateY(-4px);
+      border-color: #c5c3ba;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.05);
+    }
+    .project:last-child { margin-bottom: 0; }
+    .project.hidden { display: none; }
+    .project-body p { color: #36383c; margin-bottom: 14px; }
+    .project-body .small { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    .visual {
+      background: var(--wash);
+      border: 1px solid var(--line);
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .project:hover .visual img {
+      transform: scale(1.03);
+    }
+    .visual.tall { min-height: 360px; }
+    .visual.tall img { min-height: 360px; }
+
+    .dark-panel {
+      background: radial-gradient(circle at top right, #2e3138, #18191c);
+      color: #f8f7f3;
+      padding: 28px;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .app-preview-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .app-preview-video {
+      width: 230px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      display: block;
+      transition: transform 0.45s var(--ease);
+    }
+    .project:hover .app-preview-video {
+      transform: scale(1.03) translateY(-2px);
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+    .tag {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 4px 10px;
+      font: 11px var(--mono);
+      color: var(--muted);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .button.primary { background: var(--ink); color: #fff; }
+    .button:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Video & Media */
+    .featured-video {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 40px;
+      padding: 28px;
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+    }
+    .video-frame {
+      aspect-ratio: 16 / 9;
+      background: #202124;
+      width: 100%;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .video-frame iframe, .video-frame video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      object-fit: cover;
+    }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .video-card {
+      border: 1px solid var(--line);
+      background: var(--paper-card);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.05);
+    }
+    .video-card h3 { font-size: 22px; margin: 4px 0 10px; }
+    .video-card p { font-size: 14px; color: #36383c; margin-bottom: 10px; line-height: 1.65; }
+    .video-card .credit { font: 12px var(--mono); color: var(--muted); margin: 0; }
+
+    /* Research */
+    .research {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 44px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.03);
+    }
+    .research .intro { font-size: 20px; margin-bottom: 18px; color: var(--ink); }
+    .research p { color: #36383c; margin-bottom: 14px; }
+    .research p:last-child { margin-bottom: 0; }
+    .research-points { display: grid; gap: 16px; align-content: start; }
+    .research-pillar {
+      padding: 16px 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--blue);
+      transition: transform 0.25s var(--ease), background 0.25s ease;
+    }
+    .research-pillar:hover {
+      transform: translateX(4px);
+      background: #fff;
+    }
+    .research-pillar strong { display: block; font: 18px var(--serif); margin-bottom: 4px; color: var(--ink); }
+    .research-pillar span { font-size: 14px; color: var(--muted); line-height: 1.6; display: block; }
+
+    /* GeoLala */
+    .narrative-block { max-width: 740px; margin-bottom: 44px; }
+    .narrative-block .intro { margin-bottom: 14px; }
+    .narrative-block p { color: #36383c; }
+
+    .characters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 20px 0 54px;
+      perspective: 1000px;
+    }
+    .character {
+      border: 1px solid var(--line);
+      padding: 16px;
+      background: var(--paper-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .character:hover {
+      border-color: var(--blue);
+      box-shadow: 0 18px 36px rgba(36, 87, 167, 0.09);
+    }
+    .character .portrait {
+      aspect-ratio: 4 / 5;
+      background: var(--wash);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .character .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease);
+    }
+    .character:hover .portrait img { transform: scale(1.04); }
+    .character .role {
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      color: var(--blue);
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .character p { font-size: 13.5px; color: #36383c; line-height: 1.6; margin-bottom: 0; }
+    .character p b { color: var(--ink); display: block; margin-bottom: 4px; }
+
+    /* Interactive Episode Accordion */
+    .episode-list { margin-bottom: 44px; }
+    details {
+      border: 1px solid var(--line);
+      background: var(--paper-card);
+      margin-bottom: 10px;
+      padding: 18px 22px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    details[open] {
+      border-color: var(--blue);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.04);
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font: 18px var(--serif);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:after {
+      content: "+";
+      font: 20px var(--mono);
+      color: var(--blue);
+      transition: transform 0.25s ease;
+    }
+    details[open] summary:after {
+      content: "−";
+      transform: rotate(180deg);
+    }
+    details p {
+      max-width: 780px;
+      color: #36383c;
+      font-size: 14.5px;
+      line-height: 1.68;
+      margin: 14px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    details p strong { color: var(--ink); }
+
+    /* Interactive Decision Sandbox (GeoLala Concept Demo) */
+    .scenario-box {
+      border: 1px solid var(--line);
+      background: var(--paper-card);
+      padding: 28px 32px;
+      margin-bottom: 36px;
+    }
+    .scenario-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .scenario-tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .scenario-tab {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 5px 10px;
+      font: 11px var(--mono);
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .scenario-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .scenario-prompt {
+      font: 18px/1.55 var(--serif);
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .scenario-choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .choice-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      font: 13.5px/1.5 var(--sans);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .choice-btn:hover {
+      border-color: var(--blue);
+      background: #fff;
+    }
+    .choice-btn.selected-correct {
+      border-color: #1e7e48;
+      background: rgba(30, 126, 72, 0.08);
+    }
+    .choice-btn.selected-wrong {
+      border-color: #b5382a;
+      background: rgba(181, 56, 42, 0.08);
+    }
+    .scenario-feedback {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--wash);
+      border-left: 3px solid var(--blue);
+      font-size: 14px;
+      color: var(--ink);
+      display: none;
+    }
+    .scenario-feedback.show { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .future {
+      padding: 28px 32px;
+      border: 1px solid var(--line);
+      background: var(--paper-card);
+    }
+    .future p { max-width: 760px; font-size: 14.5px; color: #36383c; margin-bottom: 0; }
+
+    .footer {
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font: 12px var(--mono);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .wrap { width: min(100% - 36px, 640px); }
+      .links { display: none; }
+      .menu { display: block; }
+      .links.open {
+        display: flex;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        gap: 14px;
+      }
+      .hero, .project, .featured-video, .research { grid-template-columns: 1fr; gap: 28px; }
+      .hero { padding: 60px 0; }
+      .section { padding: 60px 0; }
+      .video-grid, .scenario-choices { grid-template-columns: 1fr; }
+      .characters { grid-template-columns: repeat(2, 1fr); }
+      .footer { flex-direction: column; gap: 10px; }
+    }
+    @media (max-width: 420px) {
+      .characters { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body id="top">
-<header class="topbar">
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="topbar" id="topbar">
   <div class="wrap nav">
     <a class="brand" href="#top"><span class="monogram">LJ</span>Lauren James</a>
     <button class="menu" id="menuButton" aria-expanded="false" aria-controls="siteLinks">Menu</button>
     <nav class="links" id="siteLinks" aria-label="Main navigation">
+<<<<<<< HEAD
       <a href="#work">Selected work</a><a href="#media">Video &amp; Media</a><a href="#research">Research</a><a href="#geolala">GeoLala</a>
+=======
+      <a href="#work" data-nav="work">Selected Work</a>
+      <a href="#media" data-nav="media">Video &amp; Media</a>
+      <a href="#research" data-nav="research">Research</a>
+      <a href="#geolala" data-nav="geolala">GeoLala</a>
+>>>>>>> 6e33d2c (adding images and updating format)
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section class="hero">
+<<<<<<< HEAD
     <div>
       <div class="eyebrow">Selected work · Digital media</div>
       <h1>Technology, storytelling, and public understanding.</h1>
@@ -78,29 +690,70 @@
       <div class="meta">Background</div><strong>M.S. &amp; B.S. Computer Science</strong>
       <div class="meta">Current study</div><strong>M.S. Geosciences · Applied Meteorology</strong>
       <div class="meta">Interests</div><strong>Digital Storytelling · Interactive Visualization · Environmental Risk Communication</strong>
+=======
+    <div class="reveal visible">
+      <div class="eyebrow eyebrow-badge"><span class="pulse-dot"></span>Selected work · Digital media</div>
+      <h1>Technology, torytelling, and public understanding.</h1>
+      <p class="intro">I am a computer scientist, applied meteorology graduate student, and independent media creator. Across software development, computational imaging, and visual storytelling, I explore how digital experiences can make complex ideas more accessible, engaging, and meaningful. My interests center on interactive media, human-computer interaction, and environmental risk communication.</p>
+      <div class="hero-jump">
+        <a class="button primary" href="#work">Explore Selected Work ↓</a>
+        <a class="button" href="#geolala">Interactive Concept Preview</a>
+      </div>
+    </div>
+    <aside class="side-note reveal visible">
+      <img src="images/portrait.png" alt="Lauren James" style="width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line); margin-bottom:18px;">
+      <div class="meta">Background</div>
+      <strong>M.S. &amp; B.S. Computer Science</strong>
+      <div class="meta">Current study</div>
+      <strong>M.S. Geosciences · Applied Meteorology</strong>
+      <div class="meta">Interests</div>
+      <strong>Digital Storytelling · Interactive Visualization · Environmental Risk Communication</strong>
+>>>>>>> 6e33d2c (adding images and updating format)
       <p>Selected projects and concepts are presented below. Work in development is identified as such.</p>
     </aside>
   </section>
 
   <section class="section" id="work">
-    <div class="section-head"><div><div class="kicker">01 / Selected work</div><h2>Interactive software &amp; computational media</h2></div><p>Two projects that bring together software development, interface design, and accessible interaction.</p></div>
+    <header class="section-head reveal">
+      <div class="kicker">01 / Selected work</div>
+      <h2>Interactive software &amp; computational media</h2>
+      <p class="section-lead">Two projects that bring together software development, interface design, and accessible interaction.</p>
+    </header>
 
-    <article class="project">
+    <div class="filter-bar reveal" role="group" aria-label="Filter projects">
+      <button class="filter-btn active" data-filter="all">All Projects (2)</button>
+      <button class="filter-btn" data-filter="mobile">Mobile &amp; Interactive Design</button>
+      <button class="filter-btn" data-filter="imaging">Computational Imaging</button>
+    </div>
+
+    <article class="project reveal" data-category="mobile">
       <div class="visual dark-panel">
-        <!-- Video Gameplay Preview Column -->
         <div class="app-preview-container">
+<<<<<<< HEAD
           <video width="25%" height="25%" autoplay loop muted playsinline class="app-preview-video">
+=======
+          <video autoplay loop muted playsinline class="app-preview-video">
+>>>>>>> 6e33d2c (adding images and updating format)
             <source src="images/apppreview.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
         </div>
       </div>
-      <div>
+      <div class="project-body">
         <div class="kicker">Published application · iOS &amp; Android</div>
         <h3>KeyStorm: Typing Game</h3>
         <p>An independently developed mobile game that turns typing practice into an interactive experience through timed challenges, gameplay progression, and performance feedback.</p>
+<<<<<<< HEAD
         <p class="small">I developed KeyStorm through Lville Labs from idea conception to game design, development, interface decisions,cross-platform testing, and publishing through Lville Labs.</p>
         <div class="tags"><span class="tag">Mobile Game Application</span><span class="tag">Interactive Design</span><span class="tag">Independent Development</span></div>
+=======
+        <p class="small">I developed KeyStorm through Lville Labs from idea conception to game design, development, interface decisions, cross-platform testing, and publishing through Lville Labs.</p>
+        <div class="tags">
+          <span class="tag">Mobile Game Application</span>
+          <span class="tag">Interactive Design</span>
+          <span class="tag">Independent Development</span>
+        </div>
+>>>>>>> 6e33d2c (adding images and updating format)
         <div class="actions">
           <a class="button primary" href="https://apps.apple.com/app/id6774340946" target="_blank" rel="noopener">App Store ↗</a>
           <a class="button" href="https://play.google.com/store/apps/details?id=com.lvillelabs.keystorm" target="_blank" rel="noopener">Google Play ↗</a>
@@ -108,34 +761,68 @@
       </div>
     </article>
 
+<<<<<<< HEAD
     <article class="project">
       <div class="visual tall"><div class="placeholder"><b><img src="images/colorizer.png"></div></div>
       <div>
+=======
+    <article class="project reveal" data-category="imaging">
+      <div class="visual tall">
+        <img src="images/colorizer.png" alt="Archival Image Colorizer interface preview">
+      </div>
+      <div class="project-body">
+>>>>>>> 6e33d2c (adding images and updating format)
         <div class="kicker">Graduate computer science project · Computational imaging</div>
         <h3>Archival Image Colorizer</h3>
         <p>A machine-learning-based computational imaging project exploring the colorization of grayscale photographs. I developed an interactive browser-based interface that allows users to experience how computational models can transform visual information.</p>
         <p class="small">Originally developed as a graduate computer science project, the work brought together deep learning, image processing, and interface development. I subsequently rebuilt its public-facing deployment to make the experience accessible online.</p>
+<<<<<<< HEAD
         <div class="tags"><span class="tag">Deep Learning</span><span class="tag">Image Processing</span><span class="tag">Web Interface</span></div>
         <div class="actions"><a class="button primary" href="https://meetlaurenjames.github.io/colorizer/" target="_blank" rel="noopener">Explore Colorizer ↗</a></div>
+=======
+        <div class="tags">
+          <span class="tag">Deep Learning</span>
+          <span class="tag">Image Processing</span>
+          <span class="tag">Web Interface</span>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://meetlaurenjames.github.io/colorizer/" target="_blank" rel="noopener">Explore Colorizer ↗</a>
+        </div>
+>>>>>>> 6e33d2c (adding images and updating format)
       </div>
     </article>
   </section>
 
   <section class="section" id="media">
+<<<<<<< HEAD
     <div class="section-head"><div><div class="kicker">02 / Video &amp; media</div><h2>Digital Storytelling &amp; visual communication</h2></div><p>Selected examples of research communication and audience-facing video work.</p></div>
     <article class="featured-video">
       <div>
         <iframe class="video" src="https://www.youtube-nocookie.com/embed/3w60qqlQhW8" title="Research writing sample companion presentation by Lauren James" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+=======
+    <header class="section-head reveal">
+      <div class="kicker">02 / Video &amp; media</div>
+      <h2>Digital storytelling &amp; visual communication</h2>
+      <p class="section-lead">Selected examples of research communication and audience-facing video work.</p>
+    </header>
+
+    <article class="featured-video reveal">
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/3w60qqlQhW8" title="Research writing sample companion presentation by Lauren James" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+>>>>>>> 6e33d2c (adding images and updating format)
       </div>
-      <div>
-        <div class="kicker">Featured · Research presentation</div>
-        <h3>Writing Sample Companion Presentation</h3>
+      <div class="project-body">
+        <div class="kicker">Featured · Research Writing Sample Companion</div>
+        <h3>Residential Resilience and Damage Outcomes: A Statistical Analysis of Hurricane Ian</h3>
         <p>This presentation accompanies the written research sample submitted with my doctoral application. It offers a visual and spoken account of the research topic and its central ideas.</p>
-        <a href="https://youtu.be/3w60qqlQhW8?si=dzPXmoIgX--zhZmO" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        <div class="actions">
+          <a class="button" href="https://youtu.be/3w60qqlQhW8?si=dzPXmoIgX--zhZmO" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
       </div>
     </article>
 
     <div class="video-grid">
+<<<<<<< HEAD
       <article class="video-card">
         <div class="video-placeholder"><iframe width="560" height="315" src="https://www.youtube.com/embed/OOBr3e5MmdA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
         <div><div class="kicker">Original video · YouTube</div><h3>MIT Dorm Tour</h3>
@@ -150,9 +837,36 @@
           <div class="video-placeholder"><video width="100%" height="100%" autoplay loop muted playsinline>
             <source src="images/AmazonDelivery.MP4" type="video/mp4"> ></div>
         <div><div class="kicker">Licensed footage · Commercial adaptation</div>
+=======
+      <article class="video-card reveal">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/OOBr3e5MmdA" title="MIT Dorm Tour YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div>
+          <div class="kicker">Original video · YouTube</div>
+          <h3>MIT Dorm Tour</h3>
+          <p>An original first-person video documenting residential life at MIT. This project reflects my early interest in digital storytelling, audience engagement, and using video to communicate personal experiences.</p>
+          <p class="credit">Contribution: filming, editing, and storytelling</p>
+        </div>
+      </article>
+
+      <article class="video-card reveal">
+        <div class="video-frame">
+          <video autoplay loop muted playsinline>
+            <source src="images/AmazonDelivery.MP4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div>
+          <div class="kicker">Licensed footage · Commercial adaptation</div>
+          <h3>Licensed Creator Footage · Amazon Campaign</h3>
+          <p>Footage from my original MIT dorm tour was licensed by Amazon for use in a commercial delivery advertising campaign. This demonstrates how independently created digital media can extend beyond its original platform and reach new audiences through commercial adaptation.</p>
+          <p class="credit">Contribution: creator of the original licensed clip footage</p>
+>>>>>>> 6e33d2c (adding images and updating format)
         </div>
       </article>
     </div>
+
     <!-- Optional: copy this article into the page once the PMI vlog is edited and ready to share. -->
     <!--
     <article class="future">
@@ -165,22 +879,48 @@
   </section>
 
   <section class="section" id="research">
+<<<<<<< HEAD
     <div class="section-head"><div><div class="kicker">03 / Research direction</div><h2>Digital Media &amp; Environmental Risk Communication</h2></div></div>
     <div class="research">
+=======
+    <header class="section-head reveal">
+      <div class="kicker">03 / Research direction</div>
+      <h2>Digital Media &amp; Environmental Risk Communication</h2>
+      <p class="section-lead">Investigating how interactive interfaces, visual storytelling, and scenario-based media support environmental literacy and public decision-making.</p>
+    </header>
+
+    <div class="research reveal">
+>>>>>>> 6e33d2c (adding images and updating format)
       <div>
         <p class="intro">How can interactive media help people understand complex environmental information and make informed decisions about risk?</p>
         <p>My research interests lie at the intersection of digital media, human-computer interaction, visual communication, and applied environmental science. I am interested in how digital experiences can connect scientific information with the ways people interpret, experience, and respond to the world around them.</p>
         <p>I hope to investigate how interactive storytelling, data visualization, and scenario-based experiences can support environmental literacy and public understanding of risk. In particular, I am interested in how people interpret uncertainty, engage with scientific information, and practice decision-making through digital media before real-world emergencies occur.</p>
       </div>
       <div class="research-points">
+<<<<<<< HEAD
         <div><strong>Interactive Visualization</strong><span class="small">Exploring how radar, geographic information, and environmental data can become more understandable through interactive interfaces</span></div>
         <div><strong>Digital Storytelling</strong><span class="small">Investigating how narrative, characters, and visual media can communicate complex scientific concepts</span></div>
         <div><strong>Civic and Participatory Media</strong><span class="small">Examining how digital experiences can encourage public engagement, shared understanding, and community preparedness</span></div>
+=======
+        <div class="research-pillar">
+          <strong>Interactive Visualization</strong>
+          <span>Exploring how radar, geographic information, and environmental data can become more understandable through interactive interfaces.</span>
+        </div>
+        <div class="research-pillar">
+          <strong>Digital Storytelling</strong>
+          <span>Investigating how narrative, characters, and visual media can communicate complex scientific concepts.</span>
+        </div>
+        <div class="research-pillar">
+          <strong>Civic and Participatory Media</strong>
+          <span>Examining how digital experiences can encourage public engagement, shared understanding, and community preparedness.</span>
+        </div>
+>>>>>>> 6e33d2c (adding images and updating format)
       </div>
     </div>
   </section>
 
   <section class="section" id="geolala">
+<<<<<<< HEAD
     <div class="section-head"><div><div class="kicker">04 / Original creative concept</div><h2>GeoLala Emergency Squad</h2></div><p>An original educational media concept in development · An educational storytelling concept connecting weather science, environmental hazards, and community preparedness.</p></div>
     <p class="intro">GeoLala Emergency Squad is a character-driven educational concept that introduces audiences to severe weather and environmental hazards through storytelling, scientific explanations, and interactive decision-making.</p>
     <p>Each episode follows the squad as they encounter a different weather threat. Through character interactions and scenario-based challenges, audiences learn how hazards develop, how to recognize risks, and how to make safer decisions.</p>
@@ -191,35 +931,250 @@
       <article class="character"><div class="portrait"><span><img src="images/Blaze.png"></span></div><h4>Blaze</h4><div class="role">The Young Learner</div><p class="small"><b>Curious, energetic, and sometimes impulsive </b><br>Blaze often makes the unsafe choices that viewers might make themselves. His mistakes create opportunities for the squad to explain the danger and demonstrate what to do instead.</p></article>
       <article class="character"><div class="portrait"><span><img src="images/Lala.png"></span></div><h4>Lala</h4><div class="role">Mission coordinator &amp; communicator</div><p class="small"><b>Empathetic and articulate</b><br>Lala bridges technical alerts with neighborhood action, translating official watches and warnings into clear steps people can follow together.</p></article>
       <article class="character"><div class="portrait"><span><img src="images/AuntStormy.png"></span></div><h4>Aunt Stormy</h4><div class="role">Meteorologist &amp; mentor</div><p class="small"><b>A seasoned atmospheric scientist and steady mentor</b><br>Aunt Stormy explains the science behind each weather event, from storm development and cloud dynamics to forecasting and historical weather patterns.</p></article>
+=======
+    <header class="section-head reveal">
+      <div class="kicker">04 / Original creative concept</div>
+      <h2>GeoLala Emergency Squad</h2>
+      <p class="section-lead"><span class="status-pill">In development ·</span> An original educational storytelling concept connecting weather science, environmental hazards, and community preparedness.</p>
+    </header>
+
+    <div class="narrative-block reveal">
+      <p class="intro">GeoLala Emergency Squad is a character-driven educational concept that introduces audiences to severe weather and environmental hazards through storytelling, scientific explanations, and interactive decision-making.</p>
+      <p>Each episode follows the squad as they encounter a different weather threat. Through character interactions and scenario-based challenges, audiences learn how hazards develop, how to recognize risks, and how to make safer decisions.</p>
+>>>>>>> 6e33d2c (adding images and updating format)
     </div>
 
-    <h3>Planned Episode Concepts</h3>
-    <details open><summary><strong>Episode 01 · Tornadoes: Watch vs. Warning</strong></summary><p>As severe storms approach, Aunt Stormy explains how tornadoes develop while Lala clarifies the difference between a tornado watch and warning. When Blaze makes an unsafe decision, the squad demonstrates how to recognize alerts and find proper shelter.<br><strong>Learning focus:</strong> Tornado safety, alert literacy, and shelter decisions</p></details>
-    <details><summary><strong>Episode 02 · Turn Around, Don’t Drown</strong></summary><p>Heavy rainfall threatens roads and neighborhoods. Geo uses watershed maps and rainfall data to show how flooding develops, while the squad helps Blaze understand why driving or walking through floodwater is dangerous. <br><strong>Learning focus:</strong> Flood awareness, topography, and route planning</p></details>
-    <details><summary><strong>Episode 03 · Heatwaves, Dry Winds &amp; Fire Weather</strong></summary><p>During extreme heat and dangerous fire-weather conditions, Blaze learns how everyday choices can increase risk. The squad explores hydration, fire prevention, emergency supplies, and household preparedness.<br><strong>Learning focus:</strong> Extreme heat, fire-weather awareness, and emergency preparedness</p></details>
-    <details><summary><strong>Episode 04 · Before the Surge</strong></summary><p>As a hurricane approaches, Aunt Stormy explains forecast uncertainty and coastal impacts. Lala coordinates neighborhood check-ins while the squad helps Blaze understand why preparation must happen before conditions become dangerous.<br><strong>Learning focus:</strong> Hurricane forecasts, storm surge, and community readiness</p></details>
+    <h3 class="reveal">Meet the Original Cast</h3>
+    <div class="characters reveal">
+      <article class="character tilt-card">
+        <div class="portrait"><img src="images/Geo.png" alt="Geo character portrait"></div>
+        <h4>Geo</h4>
+        <div class="role">Spatial &amp; field analyst</div>
+        <p><b>Methodical and observant</b>Geo reads terrain, elevation maps, and weather radar. He helps the squad understand where hazards travel and how local geography shapes severe-weather impacts.</p>
+      </article>
 
+<<<<<<< HEAD
     <div class="future"><div class="kicker">Future development</div><h3>From concept to interactive media</h3><p class="small">My ambition is to develop GeoLala into a collection of animated episodes and interactive learning experiences. Future media work could include storyboards, short-form animations, scenario-based activities, and digital tools that help audiences explore environmental risks.</p></div>
+=======
+      <article class="character tilt-card">
+        <div class="portrait"><img src="images/Blaze.png" alt="Blaze character portrait"></div>
+        <h4>Blaze</h4>
+        <div class="role">The Young Learner</div>
+        <p><b>Curious, energetic, and sometimes impulsive</b>Blaze often makes the unsafe choices that viewers might make themselves. His mistakes create opportunities for the squad to explain the danger and demonstrate what to do instead.</p>
+      </article>
+
+      <article class="character tilt-card">
+        <div class="portrait"><img src="images/Lala.png" alt="Lala character portrait"></div>
+        <h4>Lala</h4>
+        <div class="role">Mission coordinator &amp; communicator</div>
+        <p><b>Empathetic and articulate</b>Lala bridges technical alerts with neighborhood action, translating official watches and warnings into clear steps people can follow together.</p>
+      </article>
+
+      <article class="character tilt-card">
+        <div class="portrait"><img src="images/AuntStormy.png" alt="Aunt Stormy character portrait"></div>
+        <h4>Aunt Stormy</h4>
+        <div class="role">Meteorologist &amp; mentor</div>
+        <p><b>A seasoned atmospheric scientist and steady mentor</b>Aunt Stormy explains the science behind each weather event, from storm development and cloud dynamics to forecasting and historical weather patterns.</p>
+      </article>
+    </div>
+
+    <h3 class="reveal">Planned Episode Concepts</h3>
+    <div class="episode-list reveal">
+      <details open>
+        <summary><strong>Episode 01 · Tornadoes: Watch vs. Warning</strong></summary>
+        <p>As severe storms approach, Aunt Stormy explains how tornadoes develop while Lala clarifies the difference between a tornado watch and warning. When Blaze makes an unsafe decision, the squad demonstrates how to recognize alerts and find proper shelter.<br><strong>Learning focus:</strong> Tornado safety, alert literacy, and shelter decisions</p>
+      </details>
+      <details>
+        <summary><strong>Episode 02 · Turn Around, Don’t Drown</strong></summary>
+        <p>Heavy rainfall threatens roads and neighborhoods. Geo uses watershed maps and rainfall data to show how flooding develops, while the squad helps Blaze understand why driving or walking through floodwater is dangerous.<br><strong>Learning focus:</strong> Flood awareness, topography, and route planning</p>
+      </details>
+      <details>
+        <summary><strong>Episode 03 · Heatwaves, Dry Winds &amp; Fire Weather</strong></summary>
+        <p>During extreme heat and dangerous fire-weather conditions, Blaze learns how everyday choices can increase risk. The squad explores hydration, fire prevention, emergency supplies, and household preparedness.<br><strong>Learning focus:</strong> Extreme heat, fire-weather awareness, and emergency preparedness</p>
+      </details>
+      <details>
+        <summary><strong>Episode 04 · Before the Surge</strong></summary>
+        <p>As a hurricane approaches, Aunt Stormy explains forecast uncertainty and coastal impacts. Lala coordinates neighborhood check-ins while the squad helps Blaze understand why preparation must happen before conditions become dangerous.<br><strong>Learning focus:</strong> Hurricane forecasts, storm surge, and community readiness</p>
+      </details>
+    </div>
+
+    <!-- Interactive Decision Concept Demo -->
+    <div class="scenario-box reveal" id="scenarioSandbox">
+      <div class="scenario-header">
+        <div>
+          <div class="kicker">Interactive prototype · Scenario-based learning</div>
+          <h4 style="margin: 4px 0 0;">Try an Emergency Squad Decision Challenge</h4>
+        </div>
+        <div class="scenario-tabs">
+          <button class="scenario-tab active" data-scenario="0">Scenario 01: Tornado</button>
+          <button class="scenario-tab" data-scenario="1">Scenario 02: Flash Flood</button>
+        </div>
+      </div>
+      <p class="scenario-prompt" id="scenarioPrompt"></p>
+      <div class="scenario-choices" id="scenarioChoices"></div>
+      <div class="scenario-feedback" id="scenarioFeedback"></div>
+    </div>
+
+    <div class="future reveal">
+      <div class="kicker">Future development</div>
+      <h3>From concept to interactive media</h3>
+      <p>My ambition is to develop GeoLala Emergency Squad into a collection of animated episodes and interactive learning experiences. Future media work could include storyboards, short-form animations, scenario-based activities, and digital tools that help audiences explore environmental risks.</p>
+    </div>
+>>>>>>> 6e33d2c (adding images and updating format)
   </section>
 </main>
 
 <footer class="wrap footer">
   <span>Lauren James · Digital Media Portfolio</span>
-  <span><a href="https://meetlaurenjames.github.io/colorizer/">Colorizer</a> · <a href="https://youtu.be/3w60qqlQhW8?si=dzPXmoIgX--zhZmO">Research presentation</a> · <a href="#top">Back to top ↑</a></span>
+  <span>
+    <a href="https://meetlaurenjames.github.io/colorizer/">Colorizer</a> ·
+    <a href="https://youtu.be/3w60qqlQhW8?si=dzPXmoIgX--zhZmO">Research Presentation</a> ·
+    <a href="#top">Back to top ↑</a>
+  </span>
 </footer>
+
 <script>
+  // 1. Mobile Menu Toggle
   const menuButton = document.getElementById("menuButton");
   const siteLinks = document.getElementById("siteLinks");
-  menuButton.addEventListener("click", function () {
+  menuButton.addEventListener("click", () => {
     const isOpen = siteLinks.classList.toggle("open");
     menuButton.setAttribute("aria-expanded", String(isOpen));
   });
-  siteLinks.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
+  siteLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
       siteLinks.classList.remove("open");
       menuButton.setAttribute("aria-expanded", "false");
     });
   });
+
+  // 2. Top Scroll Progress Bar & Active Navigation Spy
+  const scrollProgress = document.getElementById("scrollProgress");
+  const topbar = document.getElementById("topbar");
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".links a[data-nav]");
+
+  window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    scrollProgress.style.width = percent + "%";
+
+    topbar.classList.toggle("scrolled", scrollTop > 20);
+
+    let current = "";
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 160;
+      if (scrollTop >= top) current = sec.getAttribute("id");
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle("active", a.dataset.nav === current);
+    });
+  }, { passive: true });
+
+  // 3. Smooth Scroll Reveal Choreography
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // 4. Project Category Filter
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const projects = document.querySelectorAll(".project[data-category]");
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+
+      projects.forEach(card => {
+        const match = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("hidden", !match);
+        if (match) {
+          card.classList.remove("visible");
+          requestAnimationFrame(() => card.classList.add("visible"));
+        }
+      });
+    });
+  });
+
+  // 5. Subtle 3D Tilt on Character Cards
+  document.querySelectorAll(".tilt-card").forEach(card => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(700px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+
+  // 6. Interactive GeoLala Decision Challenge
+  const scenarios = [
+    {
+      prompt: "Lala receives a phone alert: a Tornado Warning has just been issued for your neighborhood. Blaze wants to step outside to film the clouds. What should the squad do?",
+      choices: [
+        { text: "Go outside briefly to verify if a funnel cloud is visible.", correct: false, note: "Aunt Stormy says: Never wait for visual confirmation—rain-wrapped tornadoes can be invisible until they strike." },
+        { text: "Move immediately to an interior room on the lowest floor away from windows.", correct: true, note: "Lala & Aunt Stormy approve: A Tornado Warning means a tornado is imminent or indicated by radar. Immediate shelter saves lives." },
+        { text: "Open the windows to equalize air pressure inside the house.", correct: false, note: "Geo notes: Opening windows wastes critical seconds and exposes you to flying glass and debris." }
+      ]
+    },
+    {
+      prompt: "Heavy rain has flooded a low-lying road ahead. Geo checks his terrain map and sees a creek nearby, while Blaze thinks the water looks shallow enough to cross. What is the safest call?",
+      choices: [
+        { text: "Turn around and take a higher-elevation route mapped by Geo.", correct: true, note: "Geo confirms: Just 12 inches of rushing water can carry away most vehicles, and roadbeds beneath floodwater can wash out." },
+        { text: "Drive through slowly in low gear before the water gets deeper.", correct: false, note: "Geo warns: Moving water exerts massive lateral force, and depth is impossible to judge from the driver's seat." },
+        { text: "Get out and walk through the water to test how deep it is.", correct: false, note: "Lala reminds Blaze: Just 6 inches of fast-moving water can knock an adult off their feet." }
+      ]
+    }
+  ];
+
+  const promptEl = document.getElementById("scenarioPrompt");
+  const choicesEl = document.getElementById("scenarioChoices");
+  const feedbackEl = document.getElementById("scenarioFeedback");
+  const tabBtns = document.querySelectorAll(".scenario-tab");
+
+  function loadScenario(index) {
+    const data = scenarios[index];
+    promptEl.textContent = data.prompt;
+    feedbackEl.classList.remove("show");
+    feedbackEl.textContent = "";
+    choicesEl.innerHTML = "";
+
+    data.choices.forEach(choice => {
+      const btn = document.createElement("button");
+      btn.className = "choice-btn";
+      btn.textContent = choice.text;
+      btn.addEventListener("click", () => {
+        choicesEl.querySelectorAll(".choice-btn").forEach(b => {
+          b.classList.remove("selected-correct", "selected-wrong");
+        });
+        btn.classList.add(choice.correct ? "selected-correct" : "selected-wrong");
+        feedbackEl.textContent = choice.note;
+        feedbackEl.classList.add("show");
+      });
+      choicesEl.appendChild(btn);
+    });
+  }
+
+  tabBtns.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabBtns.forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      loadScenario(Number(tab.dataset.scenario));
+    });
+  });
+
+  loadScenario(0);
 </script>
 </body>
 </html>
