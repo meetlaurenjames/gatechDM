@@ -14,7 +14,6 @@
       --muted: #55575c;
       --line: #deddd7;
       --blue: #2457a7;
-      --blue-soft: rgba(36, 87, 167, 0.08);
       --wash: #efeee9;
       --serif: Georgia, "Times New Roman", serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -27,28 +26,31 @@
     body {
       margin: 0;
       background: var(--paper);
-      background-image: radial-gradient(rgba(32, 33, 36, 0.045) 1px, transparent 0);
-      background-size: 24px 24px;
       color: var(--ink);
-      font: 16px/1.7 var(--sans);
+      font: 16px/1.68 var(--sans);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
     }
 
     a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 4px; }
     a:hover { color: #163c78; }
     img { display: block; max-width: 100%; }
 
-    .wrap { width: min(1060px, calc(100% - 48px)); margin: auto; }
+    .wrap { width: min(1040px, calc(100% - 48px)); margin: auto; }
 
-    /* Top Reading Progress Bar */
+    /* Reading Progress Bar */
     .scroll-progress {
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
+      height: 2px;
       width: 0%;
-      background: linear-gradient(90deg, var(--blue), #4c82d6);
+      background: var(--blue);
       z-index: 100;
       transition: width 0.08s linear;
     }
@@ -58,16 +60,12 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(248, 247, 243, 0.9);
-      backdrop-filter: blur(10px);
+      background: rgba(248, 247, 243, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
-      transition: box-shadow 0.25s ease;
-    }
-    .topbar.scrolled {
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
     }
     .nav {
-      min-height: 68px;
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -76,314 +74,330 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       color: var(--ink);
       text-decoration: none;
       font: 20px var(--serif);
     }
     .monogram {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border: 1px solid var(--ink);
       display: grid;
       place-items: center;
       font: 11px var(--mono);
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
-    .brand:hover .monogram {
-      background: var(--ink);
-      color: var(--paper);
-      transform: rotate(-4deg);
-    }
-    .links { display: flex; gap: 28px; font-size: 13px; }
+    .links { display: flex; gap: 26px; font-size: 13px; }
     .links a {
       color: var(--muted);
       text-decoration: none;
-      position: relative;
-      padding: 6px 0;
-      transition: color 0.2s ease;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--blue);
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.28s var(--ease);
+    .links a:hover, .links a.active {
+      color: var(--ink);
+      border-bottom-color: var(--blue);
     }
-    .links a:hover, .links a.active { color: var(--ink); }
-    .links a.active { font-weight: 600; color: var(--blue); }
-    .links a:hover::after, .links a.active::after {
-      transform: scaleX(1);
-      transform-origin: left;
+    .menu {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      padding: 7px 11px;
+      color: var(--ink);
+      font-size: 13px;
+      cursor: pointer;
     }
-    .menu { display: none; background: none; border: 1px solid var(--line); padding: 8px 12px; color: var(--ink); cursor: pointer; }
 
-    /* Scroll Reveal Animations */
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+      transform: translateY(16px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Hero */
-    .hero {
-      padding: 92px 0 80px;
-      border-bottom: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 56px;
-      align-items: start;
-    }
+    /* Type & Hierarchy */
     .eyebrow, .kicker, .meta {
       font: 11px var(--mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--blue);
     }
-    .eyebrow-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 11px;
-      border: 1px solid var(--line);
-      background: var(--paper-card);
-      border-radius: 999px;
-    }
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--blue);
-      animation: pulse 2.2s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(36, 87, 167, 0.55); }
-      70% { box-shadow: 0 0 0 7px rgba(36, 87, 167, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(36, 87, 167, 0); }
-    }
-
     h1, h2, h3, h4, p { margin-top: 0; }
     h1 {
-      font: clamp(42px, 5.8vw, 68px)/1.05 var(--serif);
-      letter-spacing: -0.035em;
-      margin: 18px 0 24px;
-      max-width: 740px;
+      font: clamp(40px, 5.5vw, 64px)/1.06 var(--serif);
+      letter-spacing: -0.03em;
+      margin: 14px 0 20px;
+      max-width: 720px;
     }
     h2 {
-      font: clamp(30px, 3.8vw, 42px)/1.12 var(--serif);
-      letter-spacing: -0.025em;
-      margin: 8px 0 14px;
+      font: clamp(28px, 3.5vw, 38px)/1.15 var(--serif);
+      letter-spacing: -0.02em;
+      margin: 6px 0 10px;
     }
-    h3 { font: 25px/1.25 var(--serif); margin-bottom: 12px; }
-    h4 { font: 20px/1.3 var(--serif); margin-bottom: 6px; }
+    h3 { font: 24px/1.25 var(--serif); margin-bottom: 10px; }
+    h4 { font: 19px/1.3 var(--serif); margin-bottom: 6px; }
 
     .intro {
-      font: 19px/1.68 var(--serif);
+      font: 18px/1.66 var(--serif);
       color: #36383c;
-      max-width: 680px;
+      max-width: 660px;
       margin-bottom: 0;
     }
-    .hero-jump {
-      margin-top: 28px;
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 68px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .artifact-index {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .artifact-index-label {
+      font: 10.5px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .artifact-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px;
     }
-    .side-note {
-      background: var(--paper-card);
+    .artifact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
       border: 1px solid var(--line);
-      border-left: 3px solid var(--ink);
-      padding: 24px 26px;
+      background: var(--paper-card);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .artifact-pill span {
+      font: 10.5px var(--mono);
+      color: var(--blue);
+    }
+    .artifact-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .side-note {
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.6;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      line-height: 1.58;
     }
     .side-note strong {
       display: block;
       color: var(--ink);
       font-weight: 600;
-      margin: 3px 0 16px;
+      margin: 2px 0 14px;
     }
-    .side-note p { margin-bottom: 0; padding-top: 12px; border-top: 1px solid var(--line); }
+    .side-note p {
+      margin-bottom: 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
 
-    /* Unified Editorial Section Headers */
+    /* Sections */
     .section {
-      padding: 84px 0;
+      padding: 72px 0;
       border-bottom: 1px solid var(--line);
-      scroll-margin-top: 76px;
+      scroll-margin-top: 72px;
     }
     .section-head {
-      max-width: 760px;
-      margin-bottom: 44px;
-      padding-bottom: 24px;
+      max-width: 720px;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--line);
     }
     .section-lead {
-      font: 18px/1.6 var(--serif);
+      font: 17px/1.6 var(--serif);
       color: #424449;
       margin: 0;
-      padding-left: 16px;
+      padding-left: 14px;
       border-left: 2px solid var(--blue);
     }
-    .section-lead .status-pill {
-      display: inline-block;
+    .status-pill {
       font: 11px var(--mono);
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--blue);
-      margin-right: 6px;
+      margin-right: 4px;
     }
 
-    /* Interactive Filter Controls */
+    /* Filter Bar */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 36px;
+      margin-bottom: 28px;
     }
     .filter-btn {
-      background: var(--paper-card);
+      background: transparent;
       border: 1px solid var(--line);
-      padding: 7px 14px;
-      font: 12px var(--mono);
+      padding: 6px 13px;
+      font: 11.5px var(--mono);
       color: var(--muted);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .filter-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
-    }
-    .filter-btn.active {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #fff;
-    }
+    .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
 
     /* Projects */
     .project {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 48px;
-      align-items: start;
-      padding: 32px;
-      margin-bottom: 36px;
+      padding: 28px;
+      margin-bottom: 28px;
       background: var(--paper-card);
       border: 1px solid var(--line);
-      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s ease;
+      transition: border-color 0.25s ease;
     }
-    .project:hover {
-      transform: translateY(-4px);
-      border-color: #c5c3ba;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.05);
-    }
+    .project:hover { border-color: #c5c3ba; }
     .project:last-child { margin-bottom: 0; }
     .project.hidden { display: none; }
-    .project-body p { color: #36383c; margin-bottom: 14px; }
-    .project-body .small { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    .project-top {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .project-body p { color: #36383c; margin-bottom: 12px; }
+    .project-body .small { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
 
     .visual {
       background: var(--wash);
       border: 1px solid var(--line);
-      min-height: 290px;
+      min-height: 270px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      position: relative;
     }
-    .visual img {
-      width: 100%;
-      height: 100%;
-      min-height: 290px;
-      object-fit: cover;
-      transition: transform 0.6s var(--ease);
-    }
-    .project:hover .visual img {
-      transform: scale(1.03);
-    }
-    .visual.tall { min-height: 360px; }
-    .visual.tall img { min-height: 360px; }
+    .visual img { width: 100%; height: 100%; min-height: 270px; object-fit: cover; }
+    .visual.tall { min-height: 330px; }
+    .visual.tall img { min-height: 330px; }
 
     .dark-panel {
-      background: radial-gradient(circle at top right, #2e3138, #18191c);
+      background: #1d1e21;
       color: #f8f7f3;
-      padding: 28px;
-      min-height: 330px;
+      padding: 24px;
+      min-height: 310px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .app-preview-container {
-      display: flex;
-      justify-content: center;
       align-items: center;
-      width: 100%;
+      justify-content: center;
     }
     .app-preview-video {
-      width: 230px;
+      width: 220px;
       max-width: 100%;
       height: auto;
-      border-radius: 24px;
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: block;
-      transition: transform 0.45s var(--ease);
-    }
-    .project:hover .app-preview-video {
-      transform: scale(1.03) translateY(-2px);
     }
 
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0; }
     .tag {
       border: 1px solid var(--line);
       background: var(--paper);
-      padding: 4px 10px;
-      font: 11px var(--mono);
+      padding: 3px 9px;
+      font: 10.5px var(--mono);
       color: var(--muted);
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .button {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
+      gap: 5px;
+      padding: 9px 15px;
       border: 1px solid var(--ink);
       color: var(--ink);
       text-decoration: none;
       font-size: 13px;
       background: transparent;
       cursor: pointer;
-      transition: transform 0.2s var(--ease), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .button.primary { background: var(--ink); color: #fff; }
-    .button:hover {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
-      transform: translateY(-2px);
+    .button:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    /* Spec Grid & Reflection */
+    .spec-grid {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .spec-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+    }
+    .spec-item strong {
+      display: block;
+      font: 10.5px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .spec-item span {
+      display: block;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #36383c;
+    }
+    .reflection-box {
+      margin-top: 12px;
+      padding: 13px 16px;
+      background: var(--wash);
+      border-left: 2px solid var(--ink);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #2f3136;
+    }
+    .reflection-box strong {
+      font: 10.5px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 3px;
     }
 
     /* Video & Media */
     .featured-video {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
-      align-items: center;
-      margin-bottom: 40px;
+      margin-bottom: 28px;
       padding: 28px;
       background: var(--paper-card);
       border: 1px solid var(--line);
+    }
+    .featured-video-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: start;
     }
     .video-frame {
       aspect-ratio: 16 / 9;
@@ -399,151 +413,78 @@
       display: block;
       object-fit: cover;
     }
-    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .video-card {
       border: 1px solid var(--line);
       background: var(--paper-card);
-      padding: 22px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+      gap: 16px;
     }
-    .video-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.05);
-    }
-    .video-card h3 { font-size: 22px; margin: 4px 0 10px; }
-    .video-card p { font-size: 14px; color: #36383c; margin-bottom: 10px; line-height: 1.65; }
-    .video-card .credit { font: 12px var(--mono); color: var(--muted); margin: 0; }
+    .video-card h3 { font-size: 21px; margin: 4px 0 8px; }
+    .video-card p { font-size: 14px; color: #36383c; margin-bottom: 8px; line-height: 1.6; }
+    .video-card .credit { font: 11.5px var(--mono); color: var(--muted); margin: 0; }
 
     /* Research */
     .research {
       background: var(--paper-card);
       border: 1px solid var(--line);
-      padding: 38px;
+      padding: 32px;
       display: grid;
       grid-template-columns: 1.3fr 1fr;
-      gap: 44px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.03);
+      gap: 36px;
     }
-    .research .intro { font-size: 20px; margin-bottom: 18px; color: var(--ink); }
-    .research p { color: #36383c; margin-bottom: 14px; }
+    .research .intro { font-size: 19px; margin-bottom: 14px; color: var(--ink); }
+    .research p { color: #36383c; margin-bottom: 12px; font-size: 15px; }
     .research p:last-child { margin-bottom: 0; }
-    .research-points { display: grid; gap: 16px; align-content: start; }
+    .research-points { display: grid; gap: 14px; align-content: start; }
     .research-pillar {
-      padding: 16px 18px;
+      padding: 14px 16px;
       background: var(--paper);
       border: 1px solid var(--line);
-      border-left: 3px solid var(--blue);
-      transition: transform 0.25s var(--ease), background 0.25s ease;
+      border-left: 2px solid var(--blue);
     }
-    .research-pillar:hover {
-      transform: translateX(4px);
-      background: #fff;
-    }
-    .research-pillar strong { display: block; font: 18px var(--serif); margin-bottom: 4px; color: var(--ink); }
-    .research-pillar span { font-size: 14px; color: var(--muted); line-height: 1.6; display: block; }
+    .research-pillar strong { display: block; font: 17px var(--serif); margin-bottom: 3px; color: var(--ink); }
+    .research-pillar span { font-size: 13.5px; color: var(--muted); line-height: 1.55; display: block; }
 
     /* GeoLala */
-    .narrative-block { max-width: 740px; margin-bottom: 44px; }
-    .narrative-block .intro { margin-bottom: 14px; }
-    .narrative-block p { color: #36383c; }
+    .narrative-block { max-width: 720px; margin-bottom: 32px; }
+    .narrative-block .intro { margin-bottom: 12px; }
+    .narrative-block p { color: #36383c; margin-bottom: 0; }
 
-    .characters {
+    .artifact-framework {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      padding: 24px 28px;
+      margin-bottom: 32px;
+    }
+    .framework-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin: 20px 0 54px;
-      perspective: 1000px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
     }
-    .character {
+    .framework-card {
+      padding: 14px 16px;
+      background: var(--paper);
       border: 1px solid var(--line);
-      padding: 16px;
-      background: var(--paper-card);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
-      transform-style: preserve-3d;
     }
-    .character:hover {
-      border-color: var(--blue);
-      box-shadow: 0 18px 36px rgba(36, 87, 167, 0.09);
-    }
-    .character .portrait {
-      aspect-ratio: 4 / 5;
-      background: var(--wash);
-      border: 1px solid var(--line);
-      margin-bottom: 14px;
-      overflow: hidden;
-    }
-    .character .portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.45s var(--ease);
-    }
-    .character:hover .portrait img { transform: scale(1.04); }
-    .character .role {
-      font: 10px var(--mono);
+    .framework-card strong {
+      display: block;
+      font: 10.5px var(--mono);
       text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--blue);
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
-    .character p { font-size: 13.5px; color: #36383c; line-height: 1.6; margin-bottom: 0; }
-    .character p b { color: var(--ink); display: block; margin-bottom: 4px; }
+    .framework-card p { font-size: 13.5px; line-height: 1.55; color: #36383c; margin: 0; }
 
-    /* Interactive Episode Accordion */
-    .episode-list { margin-bottom: 44px; }
-    details {
-      border: 1px solid var(--line);
-      background: var(--paper-card);
-      margin-bottom: 10px;
-      padding: 18px 22px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    details[open] {
-      border-color: var(--blue);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.04);
-    }
-    summary {
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      font: 18px var(--serif);
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary:after {
-      content: "+";
-      font: 20px var(--mono);
-      color: var(--blue);
-      transition: transform 0.25s ease;
-    }
-    details[open] summary:after {
-      content: "−";
-      transform: rotate(180deg);
-    }
-    details p {
-      max-width: 780px;
-      color: #36383c;
-      font-size: 14.5px;
-      line-height: 1.68;
-      margin: 14px 0 0;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-    details p strong { color: var(--ink); }
-
-    /* Interactive Decision Sandbox (GeoLala Concept Demo) */
     .scenario-box {
       border: 1px solid var(--line);
       background: var(--paper-card);
-      padding: 28px 32px;
-      margin-bottom: 36px;
+      padding: 24px 28px;
+      margin-bottom: 40px;
     }
     .scenario-header {
       display: flex;
@@ -551,12 +492,9 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .scenario-tabs {
-      display: flex;
-      gap: 8px;
-    }
+    .scenario-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .scenario-tab {
       border: 1px solid var(--line);
       background: var(--paper);
@@ -565,64 +503,105 @@
       cursor: pointer;
       color: var(--muted);
     }
-    .scenario-tab.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
-    }
-    .scenario-prompt {
-      font: 18px/1.55 var(--serif);
-      color: var(--ink);
-      margin-bottom: 18px;
-    }
-    .scenario-choices {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
+    .scenario-tab.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .scenario-prompt { font: 17px/1.55 var(--serif); color: var(--ink); margin-bottom: 16px; }
+    .scenario-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .choice-btn {
       text-align: left;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border: 1px solid var(--line);
       background: var(--paper);
-      font: 13.5px/1.5 var(--sans);
+      font: 13.5px/1.48 var(--sans);
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .choice-btn:hover {
-      border-color: var(--blue);
-      background: #fff;
-    }
-    .choice-btn.selected-correct {
-      border-color: #1e7e48;
-      background: rgba(30, 126, 72, 0.08);
-    }
-    .choice-btn.selected-wrong {
-      border-color: #b5382a;
-      background: rgba(181, 56, 42, 0.08);
-    }
+    .choice-btn:hover { border-color: var(--blue); background: #fff; }
+    .choice-btn.selected-correct { border-color: #1e7e48; background: rgba(30, 126, 72, 0.08); }
+    .choice-btn.selected-wrong { border-color: #b5382a; background: rgba(181, 56, 42, 0.08); }
     .scenario-feedback {
-      margin-top: 16px;
-      padding: 14px 18px;
+      margin-top: 14px;
+      padding: 12px 16px;
       background: var(--wash);
-      border-left: 3px solid var(--blue);
-      font-size: 14px;
+      border-left: 2px solid var(--blue);
+      font-size: 13.5px;
       color: var(--ink);
       display: none;
     }
-    .scenario-feedback.show { display: block; animation: fadeIn 0.3s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .scenario-feedback.show { display: block; }
+
+    .characters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 16px 0 40px;
+    }
+    .character {
+      border: 1px solid var(--line);
+      padding: 14px;
+      background: var(--paper-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease-out, border-color 0.2s ease;
+    }
+    .character:hover { border-color: #c5c3ba; }
+    .character .portrait {
+      aspect-ratio: 4 / 5;
+      background: var(--wash);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .character .portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .character .role {
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      color: var(--blue);
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .character p { font-size: 13px; color: #36383c; line-height: 1.55; margin-bottom: 0; }
+    .character p b { color: var(--ink); display: block; margin-bottom: 3px; }
+
+    .episode-list { margin-bottom: 32px; }
+    details {
+      border: 1px solid var(--line);
+      background: var(--paper-card);
+      margin-bottom: 8px;
+      padding: 15px 20px;
+    }
+    details[open] { border-color: #c5c3ba; }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font: 17px var(--serif);
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:after { content: "+"; font: 18px var(--mono); color: var(--blue); }
+    details[open] summary:after { content: "−"; }
+    details p {
+      max-width: 760px;
+      color: #36383c;
+      font-size: 14px;
+      line-height: 1.62;
+      margin: 12px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
 
     .future {
-      padding: 28px 32px;
+      padding: 24px 28px;
       border: 1px solid var(--line);
       background: var(--paper-card);
     }
-    .future p { max-width: 760px; font-size: 14.5px; color: #36383c; margin-bottom: 0; }
+    .future p { max-width: 740px; font-size: 14px; color: #36383c; margin-bottom: 0; }
 
     .footer {
-      padding: 36px 0 48px;
+      padding: 32px 0 44px;
       color: var(--muted);
       font: 12px var(--mono);
       display: flex;
@@ -630,28 +609,35 @@
       gap: 20px;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .character, .button { transition: none !important; transform: none !important; }
+    }
+
     @media (max-width: 820px) {
-      .wrap { width: min(100% - 36px, 640px); }
+      .wrap { width: min(100% - 32px, 640px); }
       .links { display: none; }
       .menu { display: block; }
       .links.open {
         display: flex;
         position: absolute;
-        top: 68px;
+        top: 64px;
         left: 0;
         right: 0;
         background: var(--paper);
-        padding: 18px 22px;
+        padding: 16px 20px;
         border-bottom: 1px solid var(--line);
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
       }
-      .hero, .project, .featured-video, .research { grid-template-columns: 1fr; gap: 28px; }
-      .hero { padding: 60px 0; }
-      .section { padding: 60px 0; }
-      .video-grid, .scenario-choices { grid-template-columns: 1fr; }
+      .hero, .project-top, .featured-video-top, .research, .framework-grid { grid-template-columns: 1fr; gap: 24px; }
+      .spec-grid, .video-grid, .scenario-choices { grid-template-columns: 1fr; }
+      .hero { padding: 56px 0; }
+      .side-note { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
+      .section { padding: 56px 0; }
       .characters { grid-template-columns: repeat(2, 1fr); }
-      .footer { flex-direction: column; gap: 10px; }
+      .footer { flex-direction: column; gap: 8px; }
     }
     @media (max-width: 420px) {
       .characters { grid-template-columns: 1fr; }
@@ -677,16 +663,22 @@
 <main class="wrap">
   <section class="hero">
     <div class="reveal visible">
-      <div class="eyebrow eyebrow-badge"><span class="pulse-dot"></span>Selected work · Digital media</div>
-      <h1>Technology, torytelling, and public understanding.</h1>
-      <p class="intro">I am a computer scientist, applied meteorology graduate student, and independent media creator. Across software development, computational imaging, and visual storytelling, I explore how digital experiences can make complex ideas more accessible, engaging, and meaningful. My interests center on interactive media, human-computer interaction, and environmental risk communication.</p>
-      <div class="hero-jump">
-        <a class="button primary" href="#work">Explore Selected Work ↓</a>
-        <a class="button" href="#geolala">Interactive Concept Preview</a>
+      <div class="eyebrow">Selected work · Digital media</div>
+      <h1>Technology, Storytelling, and Public Understanding</h1>
+      <p class="intro">I build interactive technologies and digital experiences that connect science, data, and storytelling. Across mobile software, computational imaging, and an environmental-risk learning prototype, I explore how people interact with digital experiences, interpret complex information, and make decisions. I am particularly interested in how human-centered digital media can make scientific information more understandable and help people reason about environmental risk.</p>
+
+      <div class="artifact-index" aria-label="Principal computational artifacts">
+        <div class="artifact-index-label">Principal Computational Artifacts</div>
+        <div class="artifact-pills">
+          <a class="artifact-pill" href="#keystorm"><span>01</span> KeyStorm: Typing Game</a>
+          <a class="artifact-pill" href="#colorizer"><span>02</span> Image Colorizer</a>
+          <a class="artifact-pill" href="#geolala"><span>03</span> GeoLala Emergency Squad Prototype</a>
+        </div>
       </div>
     </div>
+
     <aside class="side-note reveal visible">
-      <img src="images/portrait.png" alt="Lauren James" style="width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line); margin-bottom:18px;">
+      <img src="images/portrait.png" alt="Lauren James" style="width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line); margin-bottom:16px;">
       <div class="meta">Background</div>
       <strong>M.S. &amp; B.S. Computer Science</strong>
       <div class="meta">Current study</div>
@@ -700,59 +692,105 @@
   <section class="section" id="work">
     <header class="section-head reveal">
       <div class="kicker">01 / Selected work</div>
-      <h2>Interactive software &amp; computational media</h2>
-      <p class="section-lead">Two projects that bring together software development, interface design, and accessible interaction.</p>
+      <h2>Interactive Software &amp; Computational Media</h2>
+      <p class="section-lead">Projects exploring interactive software, computational imaging, and narrative experiences for public understanding</p>
     </header>
 
     <div class="filter-bar reveal" role="group" aria-label="Filter projects">
-      <button class="filter-btn active" data-filter="all">All Projects (2)</button>
+      <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn" data-filter="mobile">Mobile &amp; Interactive Design</button>
       <button class="filter-btn" data-filter="imaging">Computational Imaging</button>
     </div>
 
-    <article class="project reveal" data-category="mobile">
-      <div class="visual dark-panel">
-        <div class="app-preview-container">
-          <video autoplay loop muted playsinline class="app-preview-video">
+    <article class="project reveal" id="keystorm" data-category="mobile">
+      <div class="project-top">
+        <div class="visual dark-panel">
+          <video controls autoplay loop muted playsinline class="app-preview-video">
             <source src="images/apppreview.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
         </div>
+        <div class="project-body">
+          <div class="kicker">Published application · iOS &amp; Android</div>
+          <h3>KeyStorm: Typing Game</h3>
+          <p>An independently developed mobile game that turns typing practice into an interactive experience through timed challenges, gameplay progression, and performance feedback.</p>
+          <p class="small">I independently designed and developed KeyStorm through Lville Labs, taking the application from concept development, interaction design, implementation, cross-platform testing, and publication on the Apple App Store and Google Play.</p>
+          <div class="tags">
+            <span class="tag">Mobile Game Application</span>
+            <span class="tag">Interactive Design</span>
+            <span class="tag">Flutter</span>
+            <span class="tag">Dart</span>
+            <span class="tag">Cross-Platform Development</span>
+            <span class="tag">Independent Development</span>
+            <span class="tag">Firebase</span>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6774340946" target="_blank" rel="noopener">App Store ↗</a>
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.lvillelabs.keystorm" target="_blank" rel="noopener">Google Play ↗</a>
+          </div>
+        </div>
       </div>
-      <div class="project-body">
-        <div class="kicker">Published application · iOS &amp; Android</div>
-        <h3>KeyStorm: Typing Game</h3>
-        <p>An independently developed mobile game that turns typing practice into an interactive experience through timed challenges, gameplay progression, and performance feedback.</p>
-        <p class="small">I developed KeyStorm through Lville Labs from idea conception to game design, development, interface decisions, cross-platform testing, and publishing through Lville Labs.</p>
-        <div class="tags">
-          <span class="tag">Mobile Game Application</span>
-          <span class="tag">Interactive Design</span>
-          <span class="tag">Independent Development</span>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <strong>My Role &amp; Technologies</strong>
+          <span>Sole creator via Lville Labs across mobile game architecture, interaction design, cross-platform builds, and app-store release workflows</span>
         </div>
-        <div class="actions">
-          <a class="button primary" href="https://apps.apple.com/app/id6774340946" target="_blank" rel="noopener">App Store ↗</a>
-          <a class="button" href="https://play.google.com/store/apps/details?id=com.lvillelabs.keystorm" target="_blank" rel="noopener">Google Play ↗</a>
+        <div class="spec-item">
+          <strong>Design Decisions</strong>
+          <span>Prioritized immediate feedback on accuracy and pacing alongside clean mobile layout hierarchy so timed typing challenges remain legible on smaller screens</span>
         </div>
+        <div class="spec-item">
+          <strong>Implementation &amp; Outcome</strong>
+          <span>Implemented interactive gameplay, timed challenges, scoring logic, and performance feedback within a cross-platform mobile application, published for iOS and Android</span>
+        </div>
+      </div>
+
+      <div class="reflection-box">
+        <strong>Methodology &amp; Reflection</strong>
+        Developing KeyStorm made me consider how responsive input feedback and interface pacing shape the experience of timed interaction. Next, I would explore adaptive difficulty mechanics tailored to individual typing patterns.     
       </div>
     </article>
 
-    <article class="project reveal" data-category="imaging">
-      <div class="visual tall">
-        <img src="images/colorizer.png" alt="Archival Image Colorizer interface preview">
+    <article class="project reveal" id="colorizer" data-category="imaging">
+      <div class="project-top">
+        <div class="visual tall">
+          <img src="images/colorizer.png" alt="Image Colorizer interface preview">
+        </div>
+        <div class="project-body">
+          <div class="kicker">Graduate computer science project · Computational imaging</div>
+          <h3>Image Colorizer</h3>
+          <p>A machine-learning-based computational imaging project exploring the colorization of grayscale photographs. I developed an interactive browser-based interface that allows users to experience how computational models can transform visual information.</p>
+          <p class="small">Originally developed as a graduate computer science project, the work brought together deep learning, image processing, and interface development. I subsequently rebuilt its public-facing deployment to make the experience accessible online.</p>
+          <div class="tags">
+            <span class="tag">Deep Learning</span>
+            <span class="tag">Image Processing</span>
+            <span class="tag">Web Interface</span>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="https://meetlaurenjames.github.io/colorizer/" target="_blank" rel="noopener">Explore Colorizer ↗</a>
+          </div>
+        </div>
       </div>
-      <div class="project-body">
-        <div class="kicker">Graduate computer science project · Computational imaging</div>
-        <h3>Archival Image Colorizer</h3>
-        <p>A machine-learning-based computational imaging project exploring the colorization of grayscale photographs. I developed an interactive browser-based interface that allows users to experience how computational models can transform visual information.</p>
-        <p class="small">Originally developed as a graduate computer science project, the work brought together deep learning, image processing, and interface development. I subsequently rebuilt its public-facing deployment to make the experience accessible online.</p>
-        <div class="tags">
-          <span class="tag">Deep Learning</span>
-          <span class="tag">Image Processing</span>
-          <span class="tag">Web Interface</span>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <strong>My Role &amp; Technologies</strong>
+          <span>Developed the computational imaging workflow and interactive web interface combining neural colorization, image processing, and browser-based deployment</span>
         </div>
-        <div class="actions">
-          <a class="button primary" href="https://meetlaurenjames.github.io/colorizer/" target="_blank" rel="noopener">Explore Colorizer ↗</a>
+        <div class="spec-item">
+          <strong>Design Decisions</strong>
+          <span>Focused the web interface on direct visual comparison between archival grayscale inputs and generated outputs so users can inspect how model predictions alter visual appearance</span>
         </div>
+        <div class="spec-item">
+          <strong>Implementation &amp; Outcome</strong>
+          <span>Adapted a graduate computer science project into a live, publicly accessible web experience hosted on GitHub Pages</span>
+        </div>
+      </div>
+
+      <div class="reflection-box">
+        <strong>Methodology &amp; Reflection</strong>
+        Deploying the model as an interactive web experience made me think beyond the computational output itself. A plausible colorization is not necessarily a historically accurate representation of an image. This distinction raised a broader design question: how should interfaces communicate the uncertainty and limitations of machine-generated visual content, particularly when an output can appear authoritative?
       </div>
     </article>
   </section>
@@ -760,20 +798,34 @@
   <section class="section" id="media">
     <header class="section-head reveal">
       <div class="kicker">02 / Video &amp; media</div>
-      <h2>Digital storytelling &amp; visual communication</h2>
+      <h2>Digital Storytelling &amp; Visual Communication</h2>
       <p class="section-lead">Selected examples of research communication and audience-facing video work.</p>
     </header>
 
     <article class="featured-video reveal">
-      <div class="video-frame">
-        <iframe src="https://www.youtube-nocookie.com/embed/3w60qqlQhW8" title="Research writing sample companion presentation by Lauren James" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="featured-video-top">
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/3w60qqlQhW8" title="Research writing sample companion presentation by Lauren James" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="project-body">
+          <div class="kicker">Independent Research  · Writing Sample Companion · Video Presentation</div>
+          <h3>Residential Resilience and Damage Outcomes: A Statistical Analysis of Hurricane Ian</h3>
+          <p>This presentation accompanies my independent research examining the relationship between residential construction characteristics, evacuation behavior, and damage outcomes during Hurricane Ian. It translates a multidisciplinary statistical analysis into a visual and spoken narrative, connecting environmental hazards, housing vulnerability, and human decision-making</p>
+        </div>
       </div>
-      <div class="project-body">
-        <div class="kicker">Featured · Research Writing Sample Companion</div>
-        <h3>Residential Resilience and Damage Outcomes: A Statistical Analysis of Hurricane Ian</h3>
-        <p>This presentation accompanies the written research sample submitted with my doctoral application. It offers a visual and spoken account of the research topic and its central ideas.</p>
-        <div class="actions">
-          <a class="button" href="https://youtu.be/3w60qqlQhW8?si=dzPXmoIgX--zhZmO" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <strong>Research Focus &amp; Role</strong>
+          <span>Sole researcher and presenter examining how housing resilience and evacuation dynamics related to damage outcomes in Hurricane Ian</span>
+        </div>
+        <div class="spec-item">
+          <strong>Data &amp; Approach</strong>
+          <span>Analyzed FEMA Individual Assistance records, NOAA storm metrics, U.S. Census housing data, and an evacuation intensity score derived from FDEM and county emergency management data</span>
+        </div>
+        <div class="spec-item">
+          <strong>Research Communication</strong>
+          <span>Communicated quantitative findings through a structured visual presentation, connecting statistical analysis with broader questions of residential resilience, evacuation behavior, and vulnerability to environmental hazards</span>
         </div>
       </div>
     </article>
@@ -781,7 +833,7 @@
     <div class="video-grid">
       <article class="video-card reveal">
         <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/OOBr3e5MmdA" title="MIT Dorm Tour YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/OOBr3e5MmdA" title="MIT Dorm Tour YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <div>
           <div class="kicker">Original video · YouTube</div>
@@ -793,7 +845,7 @@
 
       <article class="video-card reveal">
         <div class="video-frame">
-          <video autoplay loop muted playsinline>
+          <video controls autoplay loop muted playsinline>
             <source src="images/AmazonDelivery.MP4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
@@ -828,21 +880,21 @@
     <div class="research reveal">
       <div>
         <p class="intro">How can interactive media help people understand complex environmental information and make informed decisions about risk?</p>
-        <p>My research interests lie at the intersection of digital media, human-computer interaction, visual communication, and applied environmental science. I am interested in how digital experiences can connect scientific information with the ways people interpret, experience, and respond to the world around them.</p>
-        <p>I hope to investigate how interactive storytelling, data visualization, and scenario-based experiences can support environmental literacy and public understanding of risk. In particular, I am interested in how people interpret uncertainty, engage with scientific information, and practice decision-making through digital media before real-world emergencies occur.</p>
+        <p>My research interests lie at the intersection of digital media, human-computer interaction, visual communication, and applied environmental science. Across my projects, I have become interested in a recurring question: how can digital experiences make complex information understandable without obscuring its uncertainty, limitations, or real-world consequences?</p>
+        <p>I hope to investigate how interactive storytelling, data visualization, and scenario-based experiences shape the ways people interpret scientific information and reason about environmental risk. In particular, I am interested in how digital media can create opportunities to explore risks, practice decisions, and engage with issues that affect individuals and communities.</p>
       </div>
       <div class="research-points">
         <div class="research-pillar">
           <strong>Interactive Visualization</strong>
-          <span>Exploring how radar, geographic information, and environmental data can become more understandable through interactive interfaces.</span>
+          <span>Exploring how radar, geographic information, and environmental data can become more understandable through interactive interfaces</span>
         </div>
         <div class="research-pillar">
           <strong>Digital Storytelling</strong>
-          <span>Investigating how narrative, characters, and visual media can communicate complex scientific concepts.</span>
+          <span>Investigating how narrative, characters, and visual media can communicate complex scientific concepts</span>
         </div>
         <div class="research-pillar">
           <strong>Civic and Participatory Media</strong>
-          <span>Examining how digital experiences can encourage public engagement, shared understanding, and community preparedness.</span>
+          <span>Examining how digital experiences can encourage public engagement, shared understanding, and community preparedness</span>
         </div>
       </div>
     </div>
@@ -850,14 +902,53 @@
 
   <section class="section" id="geolala">
     <header class="section-head reveal">
-      <div class="kicker">04 / Original creative concept</div>
+      <div class="kicker">04 / Original creative concept · Interactive prototype in development</div>
       <h2>GeoLala Emergency Squad</h2>
       <p class="section-lead"><span class="status-pill">In development ·</span> An original educational storytelling concept connecting weather science, environmental hazards, and community preparedness.</p>
     </header>
 
     <div class="narrative-block reveal">
-      <p class="intro">GeoLala Emergency Squad is a character-driven educational concept that introduces audiences to severe weather and environmental hazards through storytelling, scientific explanations, and interactive decision-making.</p>
+      <p class="intro">GeoLala Emergency Squad is an original educational media concept exploring how character-driven storytelling and interactive decision-making can make complex weather science and environmental hazards more accessible. Combining narrative, scientific explanations, and scenario-based interaction, the project is designed to help audiences recognize environmental risks, interpret emergency information, and explore protective decisions before real-world emergencies occur.</p>
       <p>Each episode follows the squad as they encounter a different weather threat. Through character interactions and scenario-based challenges, audiences learn how hazards develop, how to recognize risks, and how to make safer decisions.</p>
+    </div>
+
+    <div class="artifact-framework reveal">
+      <div class="kicker">Computational Prototype Architecture</div>
+      <div class="framework-grid">
+        <div class="framework-card">
+          <strong>The Problem &amp; Audience</strong>
+          <p>Bridging the gap between technical weather alerts and everyday preparedness for learners and communities navigating severe weather and environmental hazards</p>
+        </div>
+        <div class="framework-card">
+          <strong>Design &amp; Computational Approach</strong>
+          <p>Combines character-driven narrative with an interactive state-driven scenario engine offering selectable choices and conditional safety feedback across hazards</p>
+        </div>
+        <div class="framework-card">
+          <strong>Learning Objectives</strong>
+          <p>Designed to introduce emergency alert literacy, strengthen hazard awareness, and give audiences opportunities to practice protective decision-making through interactive scenarios</p>
+        </div>
+        <div class="framework-card">
+          <strong>Research Questions &amp; Reflection</strong>
+          <p>Explores how scenario-based interaction shapes risk comprehension and decision confidence—balancing accessible storytelling with meteorological accuracy as a prototype in development</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-box reveal" id="scenarioSandbox">
+      <div class="scenario-header">
+        <div>
+          <div class="kicker">Interactive prototype · Scenario-based learning</div>
+          <h4 style="margin: 3px 0 0;">Try a Squad Decision Challenge</h4>
+        </div>
+        <div class="scenario-tabs" role="tablist" aria-label="Select hazard scenario">
+          <button class="scenario-tab active" role="tab" aria-selected="true" data-scenario="0">Scenario 01: Tornado</button>
+          <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="1">Scenario 02: Flash Flood</button>
+          <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="2">Scenario 03: Storm Surge</button>
+        </div>
+      </div>
+      <p class="scenario-prompt" id="scenarioPrompt"></p>
+      <div class="scenario-choices" id="scenarioChoices"></div>
+      <div class="scenario-feedback" id="scenarioFeedback" aria-live="polite"></div>
     </div>
 
     <h3 class="reveal">Meet the Original Cast</h3>
@@ -911,27 +1002,10 @@
       </details>
     </div>
 
-    <!-- Interactive Decision Concept Demo -->
-    <div class="scenario-box reveal" id="scenarioSandbox">
-      <div class="scenario-header">
-        <div>
-          <div class="kicker">Interactive prototype · Scenario-based learning</div>
-          <h4 style="margin: 4px 0 0;">Try an Emergency Squad Decision Challenge</h4>
-        </div>
-        <div class="scenario-tabs">
-          <button class="scenario-tab active" data-scenario="0">Scenario 01: Tornado</button>
-          <button class="scenario-tab" data-scenario="1">Scenario 02: Flash Flood</button>
-        </div>
-      </div>
-      <p class="scenario-prompt" id="scenarioPrompt"></p>
-      <div class="scenario-choices" id="scenarioChoices"></div>
-      <div class="scenario-feedback" id="scenarioFeedback"></div>
-    </div>
-
     <div class="future reveal">
-      <div class="kicker">Future development</div>
-      <h3>From concept to interactive media</h3>
-      <p>My ambition is to develop GeoLala Emergency Squad into a collection of animated episodes and interactive learning experiences. Future media work could include storyboards, short-form animations, scenario-based activities, and digital tools that help audiences explore environmental risks.</p>
+      <div class="kicker">Future Direction</div>
+      <h3>From Concept to Interactive Media</h3>
+      <p>My ambition is to develop GeoLala into a collection of animated episodes and interactive learning experiences. Future media work could include storyboards, short-form animations, scenario-based activities, and digital tools that help audiences explore environmental risks.</p>
     </div>
   </section>
 </main>
@@ -946,57 +1020,61 @@
 </footer>
 
 <script>
-  // 1. Mobile Menu Toggle
+  // 1. Mobile Menu Toggle (supports Escape key)
   const menuButton = document.getElementById("menuButton");
   const siteLinks = document.getElementById("siteLinks");
+
+  function closeMenu() {
+    siteLinks.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+
   menuButton.addEventListener("click", () => {
     const isOpen = siteLinks.classList.toggle("open");
     menuButton.setAttribute("aria-expanded", String(isOpen));
   });
-  siteLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      siteLinks.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-    });
+  siteLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && siteLinks.classList.contains("open")) {
+      closeMenu();
+      menuButton.focus();
+    }
   });
 
-  // 2. Top Scroll Progress Bar & Active Navigation Spy
+  // 2. Scroll Progress & Active Section Spy
   const scrollProgress = document.getElementById("scrollProgress");
-  const topbar = document.getElementById("topbar");
   const sections = document.querySelectorAll("section[id]");
   const navLinks = document.querySelectorAll(".links a[data-nav]");
 
   window.addEventListener("scroll", () => {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    scrollProgress.style.width = percent + "%";
-
-    topbar.classList.toggle("scrolled", scrollTop > 20);
+    scrollProgress.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + "%";
 
     let current = "";
     sections.forEach(sec => {
-      const top = sec.offsetTop - 160;
-      if (scrollTop >= top) current = sec.getAttribute("id");
+      if (scrollTop >= sec.offsetTop - 150) current = sec.getAttribute("id");
     });
-    navLinks.forEach(a => {
-      a.classList.toggle("active", a.dataset.nav === current);
-    });
+    navLinks.forEach(a => a.classList.toggle("active", a.dataset.nav === current));
   }, { passive: true });
 
-  // 3. Smooth Scroll Reveal Choreography
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
+  // 3. Scroll Reveal
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReducedMotion) {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  }
 
-  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-  // 4. Project Category Filter
+  // 4. Project Filter
   const filterBtns = document.querySelectorAll(".filter-btn");
   const projects = document.querySelectorAll(".project[data-category]");
 
@@ -1017,18 +1095,20 @@
     });
   });
 
-  // 5. Subtle 3D Tilt on Character Cards
-  document.querySelectorAll(".tilt-card").forEach(card => {
-    card.addEventListener("mousemove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(700px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
+  // 5. Subtle Cast Card Lift
+  if (!prefersReducedMotion) {
+    document.querySelectorAll(".tilt-card").forEach(card => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(700px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-2px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
     });
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "";
-    });
-  });
+  }
 
   // 6. Interactive GeoLala Decision Challenge
   const scenarios = [
@@ -1036,16 +1116,24 @@
       prompt: "Lala receives a phone alert: a Tornado Warning has just been issued for your neighborhood. Blaze wants to step outside to film the clouds. What should the squad do?",
       choices: [
         { text: "Go outside briefly to verify if a funnel cloud is visible.", correct: false, note: "Aunt Stormy says: Never wait for visual confirmation—rain-wrapped tornadoes can be invisible until they strike." },
-        { text: "Move immediately to an interior room on the lowest floor away from windows.", correct: true, note: "Lala & Aunt Stormy approve: A Tornado Warning means a tornado is imminent or indicated by radar. Immediate shelter saves lives." },
+        { text: "Move immediately to an interior room on the lowest floor away from windows.", correct: true, note: "Lala & Aunt Stormy approve: A Tornado Warning means a tornado has been sighted or indicated by radar. Immediate shelter saves lives." },
         { text: "Open the windows to equalize air pressure inside the house.", correct: false, note: "Geo notes: Opening windows wastes critical seconds and exposes you to flying glass and debris." }
       ]
     },
     {
       prompt: "Heavy rain has flooded a low-lying road ahead. Geo checks his terrain map and sees a creek nearby, while Blaze thinks the water looks shallow enough to cross. What is the safest call?",
       choices: [
-        { text: "Turn around and take a higher-elevation route mapped by Geo.", correct: true, note: "Geo confirms: Just 12 inches of rushing water can carry away most vehicles, and roadbeds beneath floodwater can wash out." },
+        { text: "Turn around and take a higher-elevation route mapped by Geo.", correct: true, note: "Geo confirms: Just 12 inches of rushing water can carry away a small car, and roadbeds beneath floodwater can wash out." },
         { text: "Drive through slowly in low gear before the water gets deeper.", correct: false, note: "Geo warns: Moving water exerts massive lateral force, and depth is impossible to judge from the driver's seat." },
         { text: "Get out and walk through the water to test how deep it is.", correct: false, note: "Lala reminds Blaze: Just 6 inches of fast-moving water can knock an adult off their feet." }
+      ]
+    },
+    {
+      prompt: "A hurricane is approaching the coast and Lala alerts the squad to storm-surge risks ahead of landfall. Blaze wonders if waiting until winds pick up is fine. What is the safest call?",
+      choices: [
+        { text: "Prepare and evacuate early if ordered rather than waiting for worsening conditions.", correct: true, note: "Aunt Stormy & Lala confirm: Storm surge and coastal inundation can cut off routes early, making advance preparation essential." },
+        { text: "Wait until strong winds begin to see how high water gets.", correct: false, note: "Geo warns: Waiting until conditions deteriorate leaves little margin for safe travel or neighborhood coordination." },
+        { text: "Assume low-lying coastal areas are safe if heavy rain pauses.", correct: false, note: "Aunt Stormy notes: Surge is driven by wind stress and coastal geometry, not just local rain bursts." }
       ]
     }
   ];
@@ -1080,8 +1168,12 @@
 
   tabBtns.forEach(tab => {
     tab.addEventListener("click", () => {
-      tabBtns.forEach(t => t.classList.remove("active"));
+      tabBtns.forEach(t => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
       tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
       loadScenario(Number(tab.dataset.scenario));
     });
   });
