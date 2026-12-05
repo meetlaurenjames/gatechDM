@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Selected software, computational media, video work, and creative research by Lauren James.">
+  <title>Lauren James — Digital Media Portfolio</title>
+  <style>
+    :root{--paper:#f8f7f3;--ink:#202124;--muted:#65676b;--line:#deddd7;--blue:#2457a7;--wash:#efeee9;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif;--mono:"Courier New",monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#163c78}img{display:block;max-width:100%}
+    .wrap{width:min(1060px,calc(100% - 44px));margin:auto}.topbar{position:sticky;top:0;z-index:10;background:rgba(248,247,243,.96);border-bottom:1px solid var(--line)}
+    .nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:20px var(--serif)}
+    .monogram{width:30px;height:30px;border:1px solid var(--ink);display:grid;place-items:center;font:11px var(--mono)}
+    .links{display:flex;gap:24px;font-size:13px}.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--ink)}
+    .menu{display:none;background:none;border:1px solid var(--line);padding:8px 11px;color:var(--ink)}
+    .hero{padding:90px 0 76px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.7fr 1fr;gap:60px}
+    .eyebrow,.kicker,.meta{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+    h1,h2,h3,h4,p{margin-top:0}h1{font:clamp(43px,6vw,70px)/1.04 var(--serif);letter-spacing:-.04em;margin:18px 0 24px;max-width:760px}
+    h2{font:clamp(31px,4vw,43px)/1.12 var(--serif);letter-spacing:-.025em;margin:8px 0 12px}h3{font:26px/1.2 var(--serif);margin-bottom:10px}h4{font:20px/1.3 var(--serif);margin-bottom:8px}
+    .intro{font:19px/1.65 var(--serif);color:#424449;max-width:690px}.side-note{border-left:1px solid var(--line);padding-left:25px;color:var(--muted);font-size:14px}
+    .side-note strong{display:block;color:var(--ink);font-weight:600;margin:3px 0 14px}.section{padding:76px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px}.section-head p{max-width:360px;color:var(--muted);font-size:13px;margin:0}
+    .project{display:grid;grid-template-columns: .95fr 1.05fr;gap:48px;align-items:start;padding:0 0 48px;margin-bottom:48px;border-bottom:1px solid var(--line)}
+    .project:last-child{padding:0;margin:0;border:0}.visual{background:var(--wash);border:1px solid var(--line);min-height:280px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .visual img{width:100%;height:100%;min-height:280px;object-fit:cover}.visual.tall{min-height:360px}.visual.tall img{min-height:360px}
+    .placeholder{padding:30px;text-align:center;color:var(--muted);font:12px/1.6 var(--mono)}.placeholder b{display:block;color:var(--ink);font:24px var(--serif);margin-bottom:8px}
+    .dark-panel{background:#202124;color:#f8f7f3;padding:28px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between}
+    .dark-panel .mark{font:clamp(35px,5vw,58px) var(--serif);letter-spacing:-.05em}.dark-panel p{color:#d0d0cd;font-size:13px;max-width:300px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.tag{border:1px solid var(--line);padding:4px 9px;font:10px var(--mono);color:var(--muted)}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.button{display:inline-block;padding:10px 14px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:13px}.button.primary{background:var(--ink);color:white}.button:hover{background:var(--blue);border-color:var(--blue);color:white}
+    .small{font-size:13px;color:var(--muted)}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.video-card{border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px}.video{aspect-ratio:16/9;background:#202124;width:100%;border:0}.video-placeholder{aspect-ratio:16/9;background:#e9e8e2;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font:12px var(--mono)}
+    .featured-video{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+    .research{background:var(--wash);padding:28px;display:grid;grid-template-columns:1.3fr 1fr;gap:36px}.research p{margin-bottom:10px}.research-points{display:grid;gap:16px}.research-points div{border-top:1px solid var(--line);padding-top:12px}.research-points strong{display:block;font:18px var(--serif)}
+    .characters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 54px}.character{border:1px solid var(--line);padding:14px;background:rgba(255,255,255,.28)}.character .portrait{aspect-ratio:4/5;background:var(--wash);display:grid;place-items:center;margin-bottom:14px;overflow:hidden}.character .portrait img{width:100%;height:100%;object-fit:cover}.character .portrait span{font:11px var(--mono);color:var(--muted);padding:12px;text-align:center}.character .role{font:10px var(--mono);text-transform:uppercase;color:var(--blue);letter-spacing:.04em}
+    details{border-top:1px solid var(--line);padding:18px 0}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:20px var(--mono);color:var(--blue)}details[open] summary:after{content:"−"}details p{max-width:800px;color:var(--muted);font-size:14px;margin:14px 0 0}
+    .future{padding:25px;border:1px solid var(--line);margin-top:30px}.footer{padding:30px 0;color:var(--muted);font:11px var(--mono);display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,600px)}.links{display:none}.menu{display:block}.links.open{display:flex;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.hero,.project,.featured-video,.research{grid-template-columns:1fr;gap:25px}.hero{padding:64px 0}.side-note{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.section{padding:58px 0}.section-head{display:block}.section-head p{margin-top:12px}.video-grid{grid-template-columns:1fr}.characters{grid-template-columns:repeat(2,1fr)}.footer{display:block}.footer span{display:block;margin-bottom:8px}}
+    @media(max-width:390px){.characters{grid-template-columns:1fr 1fr}.character{padding:10px}} .app-preview-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.app-preview-video {
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  display: block;
+}
+  </style>
+</head>
+<body id="top">
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="monogram">LJ</span>Lauren James</a>
+    <button class="menu" id="menuButton" aria-expanded="false" aria-controls="siteLinks">Menu</button>
+    <nav class="links" id="siteLinks" aria-label="Main navigation">
+      <a href="#work">Selected work</a><a href="#media">Video &amp; media</a><a href="#research">Research</a><a href="#geolala">GeoLala</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Selected work · Digital media</div>
+      <h1>Technology, storytelling, and public understanding.</h1>
+      <p class="intro">I am a computer scientist, applied meteorology graduate student, and independent media creator. My work explores how interactive tools, computational imaging, and visual storytelling can make technical and environmental knowledge more accessible.</p>
+    </div>
+    <aside class="side-note">
+      <div class="meta">Background</div><strong>M.S. &amp; B.S. Computer Science</strong>
+      <div class="meta">Current study</div><strong>M.S. Geosciences · Applied Meteorology</strong>
+      <div class="meta">Interests</div><strong>Digital media · Interactive storytelling · Environmental risk communication</strong>
+      <p>Selected projects and concepts are presented below. Work in development is identified as such.</p>
+    </aside>
+  </section>
+
+  <section class="section" id="work">
+    <div class="section-head"><div><div class="kicker">01 / Selected work</div><h2>Interactive software &amp; computational media</h2></div><p>Two projects that bring together software development, interface design, and accessible interaction.</p></div>
+
+    <article class="project">
+      <div class="visual dark-panel">
+        <!-- Video Gameplay Preview Column -->
+        <div class="app-preview-container">
+          <video width="25%" height="25%" autoplay loop muted playsinline class="app-preview-video">
+            <source src="images/apppreview.MP4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+      <div>
+        <div class="kicker">Published application · iOS &amp; Android</div>
+        <h3>KEYSTORM: Typing Game</h3>
+        <p>An independently developed mobile typing game designed to make typing practice more engaging through interactive gameplay, speed challenges, and performance feedback.</p>
+        <p class="small">My contribution spans the product concept, game design, development, interface decisions, testing, and publishing through Lville Labs.</p>
+        <div class="tags"><span class="tag">Mobile application</span><span class="tag">Game design</span><span class="tag">Independent development</span></div>
+        <div class="actions">
+          <a class="button primary" href="https://apps.apple.com/app/id6774340946" target="_blank" rel="noopener">App Store ↗</a>
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.lvillelabs.keystorm" target="_blank" rel="noopener">Google Play ↗</a>
+        </div>
+        <p class="small">Add 2–3 genuine gameplay screenshots or a short screen recording to the project media.</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="visual tall"><div class="placeholder"><b><img src="images/colorizer.PNG"></div></div>
+      <div>
+        <div class="kicker">Graduate computer science project · Computational imaging</div>
+        <h3>Archival Image Colorizer</h3>
+        <p>A browser-based computational imaging interface that explores the transformation of black-and-white photographs into color images. The project brings a machine-learning technique into an accessible, interactive experience.</p>
+        <p class="small">Developed as part of graduate computer science coursework. The current public version is a rebuilt deployment; describe the model and training details only to the extent verified against the original project.</p>
+        <div class="tags"><span class="tag">Deep learning</span><span class="tag">Image processing</span><span class="tag">Web interface</span></div>
+        <div class="actions"><a class="button primary" href="https://meetlaurenjames.github.io/colorizer/" target="_blank" rel="noopener">Explore Colorizer ↗</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" id="media">
+    <div class="section-head"><div><div class="kicker">02 / Video &amp; media</div><h2>Filming, editing &amp; visual communication</h2></div><p>Selected examples of research communication and audience-facing video work.</p></div>
+    <article class="featured-video">
+      <div>
+        <iframe class="video" src="https://www.youtube-nocookie.com/embed/3w60qqlQhW8" title="Research writing sample companion presentation by Lauren James" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div>
+        <div class="kicker">Featured · Research presentation</div>
+        <h3>Writing Sample Companion Presentation</h3>
+        <p>This presentation accompanies the written research sample submitted with my doctoral application. It offers a visual and spoken account of the research topic and its central ideas.</p>
+        <a href="https://youtu.be/3w60qqlQhW8?si=dzPXmoIgX--zhZmO" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+      </div>
+    </article>
+
+    <div class="video-grid">
+      <article class="video-card">
+        <div class="video-placeholder"><iframe width="560" height="315" src="https://www.youtube.com/embed/OOBr3e5MmdA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div><div class="kicker">Original video · YouTube</div><h3>MIT Dorm Tour</h3>
+          <p class="small">An original first-person video about residential life at MIT. Add a concise, verifiable viewership milestone if you want to describe its reach.</p>
+          <p class="small">Contribution: filming, editing, and storytelling.</p>
+          <span class="small">Video URL to add before publishing.</span>
+        </div>
+      </article>
+      <article class="video-card">
+        <h3>Amazon Theatrical Delivery Campaign</h3>
+          <p class="small">Footage from my original MIT dorm video was licensed by Amazon and incorporated into a delivery advertising campaign.</p>
+          <p class="small">Contribution: creator of the original licensed footage.</p>
+          <span class="small">Campaign URL or permitted still to add if available.</span>
+
+          <div class="video-placeholder"><video width="100%" height="100%" autoplay loop muted playsinline>
+            <source src="images/AmazonDelivery.MP4" type="video/mp4"> ></div>
+        <div><div class="kicker">Licensed footage · Commercial adaptation</div>
+        </div>
+      </article>
+    </div>
+    <!-- Optional: copy this article into the page once the PMI vlog is edited and ready to share. -->
+    <!--
+    <article class="future">
+      <div class="kicker">Optional · Publish when complete</div>
+      <h3>PMI Global Summit — Field Vlog &amp; Reflections</h3>
+      <p>A short-form documentary recap of the summit, its discussions, and field notes.</p>
+      <a href="ADD_PMI_VIDEO_URL">Watch the vlog</a>
+    </article>
+    -->
+  </section>
+
+  <section class="section" id="research">
+    <div class="section-head"><div><div class="kicker">03 / Research direction</div><h2>Digital media &amp; environmental risk communication</h2></div></div>
+    <div class="research">
+      <div>
+        <p class="intro">How might interactive media help people understand environmental risk and make informed decisions?</p>
+        <p>Scientific data can be difficult to interpret in moments when clarity matters. I am interested in the design of digital experiences that connect technical information with everyday understanding.</p>
+        <p>My proposed doctoral direction explores interactive storytelling, visual communication, and participatory experiences for environmental and weather literacy. I am particularly interested in how people interpret uncertainty, recognize risk, and practice decisions before an emergency occurs.</p>
+      </div>
+      <div class="research-points">
+        <div><strong>Scientific legibility</strong><span class="small">Making radar, atmospheric information, and spatial alerts easier to interpret.</span></div>
+        <div><strong>Interactive learning</strong><span class="small">Using scenarios and decision-making activities to support active engagement.</span></div>
+        <div><strong>Public preparedness</strong><span class="small">Exploring how digital storytelling can support risk awareness and practical action.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="geolala">
+    <div class="section-head"><div><div class="kicker">04 / Original creative concept</div><h2>GeoLala Emergency Squad</h2></div><p>In development · An educational storytelling concept connecting weather science, environmental hazards, and community preparedness.</p></div>
+    <p class="intro">A character-driven world designed to make environmental science understandable through stories, visual explanations, and interactive choices.</p>
+    <p>The planned series uses recurring characters and hazard scenarios to turn complex weather concepts into practical preparedness lessons. The character roster and episode ideas below represent an original concept in development.</p>
+
+    <h3>Meet the Original Cast</h3>
+    <div class="characters">
+      <article class="character"><div class="portrait"><span><img src="images/Geo.PNG"></span></div><h4>Geo</h4><div class="role">Spatial &amp; field analyst</div><p class="small"><b>Methodical and observant </b><br>Geo reads terrain, elevation maps, and weather radar. He helps the squad understand where hazards travel and how local geography shapes severe-weather impacts.</p></article>
+      <article class="character"><div class="portrait"><span><img src="images/Blaze.PNG"></span></div><h4>Blaze</h4><div class="role">The Young Learner</div><p class="small"><b>Curious, energetic, and sometimes impulsive </b><br>Blaze often makes the unsafe choices that viewers might make themselves. His mistakes create opportunities for the squad to explain the danger and demonstrate what to do instead.</p></article>
+      <article class="character"><div class="portrait"><span><img src="images/Lala.PNG"></span></div><h4>Lala</h4><div class="role">Mission coordinator &amp; communicator</div><p class="small"><b>Empathetic and articulate</b><br>Lala bridges technical alerts with neighborhood action, translating official watches and warnings into clear steps people can follow together.</p></article>
+      <article class="character"><div class="portrait"><span><img src="images/AuntStormy.PNG"></span></div><h4>Aunt Stormy</h4><div class="role">Meteorologist &amp; mentor</div><p class="small"><b>A seasoned atmospheric scientist and steady mentor</b><br>Aunt Stormy explains the science behind each weather event, from storm development and cloud dynamics to forecasting and historical weather patterns.</p></article>
+    </div>
+
+    <h3>Planned Episode Concepts</h3>
+    <details open><summary><strong>Episode 01 · Tornadoes: Watch vs. Warning</strong></summary><p>As severe storms approach, Aunt Stormy explains how tornadoes develop while Lala clarifies the difference between a tornado watch and warning. When Blaze makes an unsafe decision, the squad demonstrates how to recognize alerts and find proper shelter.<br><strong>Learning focus:</strong> Tornado safety, alert literacy, and shelter decisions</p></details>
+    <details><summary><strong>Episode 02 · Turn Around, Don’t Drown</strong></summary><p>Heavy rainfall threatens roads and neighborhoods. Geo uses watershed maps and rainfall data to show how flooding develops, while the squad helps Blaze understand why driving or walking through floodwater is dangerous. <br><strong>Learning focus:</strong> Flood awareness, topography, and route planning</p></details>
+    <details><summary><strong>Episode 03 · Heatwaves, Dry Winds &amp; Fire Weather</strong></summary><p>During extreme heat and dangerous fire-weather conditions, Blaze learns how everyday choices can increase risk. The squad explores hydration, fire prevention, emergency supplies, and household preparedness.<br><strong>Learning focus:</strong> Extreme heat, fire-weather awareness, and emergency preparedness</p></details>
+    <details><summary><strong>Episode 04 · Before the Surge</strong></summary><p>As a hurricane approaches, Aunt Stormy explains forecast uncertainty and coastal impacts. Lala coordinates neighborhood check-ins while the squad helps Blaze understand why preparation must happen before conditions become dangerous.<br><strong>Learning focus:</strong> Hurricane forecasts, storm surge, and community readiness</p></details>
+
+    <div class="future"><div class="kicker">Future development</div><h3>From concept to interactive media</h3><p class="small">My ambition is to develop GeoLala into a collection of animated episodes and interactive learning experiences. Future work could include storyboards, short-form animations, scenario-based activities, and digital tools that help audiences explore environmental risks.</p></div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>Lauren James · Digital Media Portfolio</span>
+  <span><a href="https://meetlaurenjames.github.io/colorizer/">Colorizer</a> · <a href="https://youtu.be/3w60qqlQhW8?si=dzPXmoIgX--zhZmO">Research presentation</a> · <a href="#top">Back to top ↑</a></span>
+</footer>
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const siteLinks = document.getElementById("siteLinks");
+  menuButton.addEventListener("click", function () {
+    const isOpen = siteLinks.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+  siteLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      siteLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
+</body>
+</html>
